@@ -1,954 +1,139 @@
 <!DOCTYPE html>
-<html lang="id" class="dark scroll-smooth">
+<html lang="id" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jeva Bot - AI & Multipurpose WhatsApp Bot</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            purple: '#8B5CF6',
-                            cyan: '#06B6D4',
-                            emerald: '#10B981',
-                            dark: '#0F172A',
-                            darker: '#0B0F19',
-                            card: '#1E293B',
-                        }
-                    },
-                    animation: {
-                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0.0, 0.6, 1) infinite',
-                        'float': 'float 4s ease-in-out infinite',
-                        'glow': 'glow 2s ease-in-out infinite alternate',
-                    },
-                    keyframes: {
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0px)' },
-                            '50%': { transform: 'translateY(-12px)' },
-                        },
-                        glow: {
-                            '0%': { filter: 'drop-shadow(0 0 15px rgba(16, 185, 129, 0.4))' },
-                            '100%': { filter: 'drop-shadow(0 0 30px rgba(139, 92, 246, 0.7))' },
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <!-- Font Inter & FontAwesome Icons -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #0B0F19;
-            color: #F8FAFC;
-        }
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0B0F19;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #334155;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #10B981;
-        }
-        .gradient-text {
-            background: linear-gradient(135deg, #10B981 0%, #A855F7 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .gradient-border {
-            border: 1px solid transparent;
-            background-image: linear-gradient(#1E293B, #1E293B), linear-gradient(135deg, rgba(16, 185, 129, 0.5), rgba(139, 92, 246, 0.5));
-            background-origin: border-box;
-            background-clip: padding-box, border-box;
-        }
-        .glass-card {
-            background: rgba(30, 41, 59, 0.7);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Jeva — Personal Profile</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #faf9f6;
+      color: #262626;
+    }
+    .font-serif-title {
+      font-family: 'Newsreader', serif;
+    }
+  </style>
 </head>
-<body class="overflow-x-hidden selection:bg-emerald-500 selection:text-white">
+<body class="min-h-screen flex flex-col justify-between selection:bg-neutral-200">
 
-    <!-- Toast Notification System -->
-    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 flex items-center gap-3 bg-slate-800 border border-emerald-500/40 text-white px-5 py-3 rounded-xl shadow-2xl backdrop-blur-md">
-        <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
-        <span id="toast-msg" class="text-sm font-medium">Pesan berhasil dikirim!</span>
+  <!-- NAVBAR -->
+  <header class="w-full border-b border-neutral-200/80 bg-[#faf9f6]/90 backdrop-blur-md sticky top-0 z-50">
+    <div class="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#" class="font-serif-title text-2xl font-medium tracking-tight text-neutral-900 hover:opacity-80 transition">Jeva</a>
+      
+      <nav class="flex items-center gap-6 text-sm font-medium text-neutral-600">
+        <a href="#about" class="hover:text-neutral-900 transition underline-offset-4 hover:underline">About</a>
+        <a href="#projects" class="hover:text-neutral-900 transition underline-offset-4 hover:underline">Projects</a>
+        <a href="#contact" class="hover:text-neutral-900 transition underline-offset-4 hover:underline">Contact</a>
+      </nav>
     </div>
+  </header>
 
-    <!-- Navigation Bar -->
-    <nav class="fixed top-0 left-0 w-full z-40 bg-brand-darker/80 backdrop-blur-xl border-b border-slate-800/80 transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            
-            <!-- Logo & Status -->
-            <div class="flex items-center gap-4">
-                <a href="#" class="flex items-center gap-3 group">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-purple-600 p-0.5 group-hover:scale-105 transition-transform">
-                        <div class="w-full h-full bg-brand-darker rounded-[10px] flex items-center justify-center">
-                            <i class="fa-brands fa-whatsapp text-emerald-400 text-xl group-hover:text-purple-400 transition-colors"></i>
-                        </div>
-                    </div>
-                    <span class="font-extrabold text-xl tracking-tight">JEVA<span class="text-emerald-400">.WA</span></span>
-                </a>
-                
-                <!-- Online Status Badge -->
-                <span class="hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                    WhatsApp Online 24/7
-                </span>
-            </div>
+  <main class="max-w-4xl mx-auto px-6 py-12 md:py-16 w-full flex-1">
+    
+    <!-- HERO / ABOUT SECTION -->
+    <section id="about" class="mb-16">
+      <h1 class="font-serif-title text-4xl sm:text-5xl md:text-6xl text-neutral-900 mb-8 font-normal tracking-tight">
+        Nice to meet you
+      </h1>
 
-            <!-- Desktop Nav Links -->
-            <div class="hidden md:flex items-center gap-8 font-medium text-sm text-slate-300">
-                <a href="#features" class="hover:text-emerald-400 transition-colors">Fitur</a>
-                <a href="#live-feed" class="hover:text-emerald-400 transition-colors">Live Pengguna</a>
-                <a href="#demo" class="hover:text-emerald-400 transition-colors">Simulasi WA</a>
-                <a href="#commands" class="hover:text-emerald-400 transition-colors">Perintah (.)</a>
-                <a href="#faq" class="hover:text-emerald-400 transition-colors">FAQ</a>
-            </div>
-
-            <!-- CTA Actions -->
-            <div class="hidden md:flex items-center gap-3">
-                <a href="https://chat.whatsapp.com/BzdhA0hYT6y77vpKGwSYL1?s=cl&p=i&iam=2" target="_blank" class="px-3.5 py-2 rounded-xl border border-emerald-500/40 hover:bg-emerald-500/10 text-xs font-semibold transition-all text-emerald-300 flex items-center gap-1.5">
-                    <i class="fa-solid fa-users"></i>Grup WA
-                </a>
-                <a href="https://whatsapp.com/channel/0029Va1234567890" target="_blank" class="px-3.5 py-2 rounded-xl border border-cyan-500/40 hover:bg-cyan-500/10 text-xs font-semibold transition-all text-cyan-300 flex items-center gap-1.5">
-                    <i class="fa-solid fa-bullhorn"></i>Saluran WA
-                </a>
-                <a href="https://wa.me/6288987654322" target="_blank" class="px-3.5 py-2 rounded-xl border border-purple-500/40 hover:bg-purple-500/10 text-xs font-semibold transition-all text-purple-300">
-                    <i class="fa-solid fa-user-gear mr-1"></i>Owner
-                </a>
-                <a href="https://wa.me/6285755115903" target="_blank" class="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-slate-950 font-bold text-xs shadow-lg shadow-emerald-500/20 transition-all hover:scale-[1.02] active:scale-95 flex items-center gap-1.5">
-                    <i class="fa-brands fa-whatsapp text-sm"></i>Chat Bot
-                </a>
-            </div>
-
-            <!-- Mobile Menu Toggle -->
-            <button id="mobile-menu-btn" class="md:hidden text-slate-300 hover:text-white text-xl p-2 focus:outline-none">
-                <i class="fa-solid fa-bars"></i>
-            </button>
+      <div class="flex flex-col sm:flex-row items-start gap-8 md:gap-12">
+        <!-- Foto Profil Nyamping -->
+        <div class="w-32 h-32 sm:w-36 sm:h-36 md:w-40 md:h-40 shrink-0 rounded-2xl overflow-hidden border border-neutral-200 shadow-sm bg-neutral-100">
+          <img src="https://i.imgur.com/52ncJ1J.jpeg" alt="Jeva Profile" class="w-full h-full object-cover">
         </div>
 
-        <!-- Mobile Menu Dropdown -->
-        <div id="mobile-menu" class="hidden md:hidden bg-slate-900/95 border-b border-slate-800 px-6 py-4 flex flex-col gap-4 text-slate-200">
-            <a href="#features" class="mobile-link py-2 hover:text-emerald-400">Fitur</a>
-            <a href="#updates" class="mobile-link py-2 hover:text-emerald-400">Update v1.0</a>
-            <a href="#live-feed" class="mobile-link py-2 hover:text-emerald-400">Live Pengguna</a>
-            <a href="#demo" class="mobile-link py-2 hover:text-emerald-400">Simulasi WA</a>
-            <a href="#commands" class="mobile-link py-2 hover:text-emerald-400">Perintah (.)</a>
-            <div class="pt-2 flex flex-col gap-2">
-                <a href="https://chat.whatsapp.com/BzdhA0hYT6y77vpKGwSYL1?s=cl&p=i&iam=2" target="_blank" class="w-full py-2.5 text-center rounded-xl bg-slate-800 border border-emerald-500/40 font-bold text-emerald-400 text-xs">
-                    <i class="fa-solid fa-users mr-2"></i>Gabung Grup WA
-                </a>
-                <a href="https://whatsapp.com/channel/0029Va1234567890" target="_blank" class="w-full py-2.5 text-center rounded-xl bg-slate-800 border border-cyan-500/40 font-bold text-cyan-400 text-xs">
-                    <i class="fa-solid fa-bullhorn mr-2"></i>Gabung Saluran WA
-                </a>
-                <a href="https://wa.me/6285755115903" target="_blank" class="w-full py-2.5 text-center rounded-xl bg-emerald-500 font-bold text-slate-950 shadow-lg text-xs">
-                    <i class="fa-brands fa-whatsapp mr-2"></i>Chat Bot (085755115903)
-                </a>
-                <a href="https://wa.me/6288987654322" target="_blank" class="w-full py-2.5 text-center rounded-xl bg-slate-800 border border-purple-500/50 font-semibold text-purple-300 text-xs">
-                    <i class="fa-solid fa-user-gear mr-2"></i>Hubungi Owner (088987654322)
-                </a>
-            </div>
+        <!-- Teks Bio -->
+        <div class="flex-1 space-y-4 text-neutral-600 text-base leading-relaxed">
+          <p>
+            Halo! Saya <strong class="text-neutral-900 font-semibold">Jeva</strong>, lahir pada <strong class="text-neutral-900 font-semibold">28 November 2007</strong>. Saya seorang pengembang independen yang fokus pada pembuatan bot otomatisasi dan aplikasi web minimalis.
+          </p>
+          <p>
+            Projek utama saya saat ini adalah <strong class="text-neutral-900 font-semibold">Jeva Bot</strong>, sebuah WhatsApp Bot interaktif yang dirancang untuk membantu pengelolaan grup dan keamanan otomatis.
+          </p>
+          <p class="pt-1 text-sm text-neutral-500 italic">
+            Taken by <a href="https://instagram.com/qa.ameyza" target="_blank" class="text-neutral-800 font-medium not-italic hover:underline">Meyza (@qa.ameyza)</a>
+          </p>
+
+          <!-- Tombol Gaya Laptop / Desktop -->
+          <div class="pt-4 flex flex-wrap gap-3">
+            <a href="https://instagram.com/whoknowjeva" target="_blank" class="px-4 py-2 bg-neutral-900 text-white rounded-lg text-sm font-medium hover:bg-neutral-800 transition shadow-sm inline-flex items-center gap-2">
+              <span>Instagram</span>
+            </a>
+            <a href="#contact" class="px-4 py-2 border border-neutral-300 text-neutral-700 rounded-lg text-sm font-medium hover:bg-neutral-100 transition inline-flex items-center gap-2">
+              <span>Discord</span>
+            </a>
+            <a href="https://chat.whatsapp.com/BzdhA0hYT6y77vpKGwSYL1?s=cl&p=i&iam=2" target="_blank" class="px-4 py-2 border border-neutral-300 text-neutral-700 rounded-lg text-sm font-medium hover:bg-neutral-100 transition inline-flex items-center gap-2">
+              <span>Group WhatsApp</span>
+            </a>
+          </div>
         </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section class="relative pt-32 pb-20 md:pt-44 md:pb-32 overflow-hidden">
-        <!-- Background Gradients -->
-        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-emerald-600/15 rounded-full blur-[140px] pointer-events-none"></div>
-        <div class="absolute top-1/3 right-10 w-[400px] h-[400px] bg-purple-600/15 rounded-full blur-[120px] pointer-events-none"></div>
-
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid lg:grid-cols-12 gap-12 items-center">
-                
-                <!-- Left Hero Text -->
-                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
-                    
-                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card text-xs sm:text-sm font-semibold border-emerald-500/30 text-emerald-300">
-                        <span class="flex h-2 w-2 rounded-full bg-emerald-400"></span>
-                        Asisten WhatsApp AI Multifungsi Termurah & Tercepat • Versi 1.0 🚀
-                    </div>
-
-                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
-                        WhatsApp Bot Serbaguna dengan Prefix <span class="gradient-text">Titik (.)</span>
-                    </h1>
-
-                    <p class="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
-                        Otomatisasi WhatsApp grup & obrolan pribadi Anda dengan AI pintar, stiker otomatis instan, downloader media HD, proteksi grup Anti Status / Anti Audio, serta fitur keamanan komplit.
-                    </p>
-
-                    <!-- Hero Badges -->
-                    <div class="flex flex-wrap justify-center lg:justify-start gap-4 text-xs font-semibold text-slate-300">
-                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-bolt text-amber-400"></i> Respon &lt; 0.4s</span>
-                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-shield-halved text-emerald-400"></i> Anti Status & Audio</span>
-                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-terminal text-purple-400"></i> Prefix: "." (Titik)</span>
-                    </div>
-
-                    <!-- Call To Action Buttons -->
-                    <div class="flex flex-wrap justify-center lg:justify-start gap-3 pt-4">
-                        <a href="https://wa.me/6285755115903" target="_blank" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 via-teal-500 to-purple-600 hover:opacity-95 text-slate-950 font-extrabold text-sm shadow-xl shadow-emerald-500/20 flex items-center justify-center gap-2 transition-all hover:scale-105 active:scale-95">
-                            <i class="fa-brands fa-whatsapp text-xl"></i>
-                            Chat Bot (085755115903)
-                        </a>
-                        <a href="https://chat.whatsapp.com/BzdhA0hYT6y77vpKGwSYL1?s=cl&p=i&iam=2" target="_blank" class="px-5 py-3.5 rounded-xl glass-card hover:bg-emerald-950/40 text-emerald-300 font-bold text-sm border border-emerald-500/40 flex items-center justify-center gap-2 transition-all hover:border-emerald-400">
-                            <i class="fa-solid fa-users text-emerald-400"></i>
-                            Grup WA
-                        </a>
-                        <a href="https://whatsapp.com/channel/0029Va1234567890" target="_blank" class="px-5 py-3.5 rounded-xl glass-card hover:bg-cyan-950/40 text-cyan-300 font-bold text-sm border border-cyan-500/40 flex items-center justify-center gap-2 transition-all hover:border-cyan-400">
-                            <i class="fa-solid fa-bullhorn text-cyan-400"></i>
-                            Saluran WA
-                        </a>
-                        <a href="https://wa.me/6288987654322" target="_blank" class="px-5 py-3.5 rounded-xl glass-card hover:bg-purple-950/40 text-purple-300 font-bold text-sm border border-purple-500/40 flex items-center justify-center gap-2 transition-all hover:border-purple-400">
-                            <i class="fa-solid fa-headset text-purple-400"></i>
-                            Owner
-                        </a>
-                    </div>
-
-    <!-- LATEST UPDATES & PATCH NOTES V1.0 SECTION -->
-    <section id="updates" class="py-16 bg-slate-900/60 border-y border-slate-800/80 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-12">
-                <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest bg-purple-500/20 border border-purple-500/40 text-purple-300">
-                    Changelog & Patch Notes
-                </span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-3">Pembaruan Terbaru — <span class="gradient-text">Versi 1.0</span></h2>
-                <p class="text-slate-400 text-sm mt-2">Daftar fitur, optimasi, dan perbaikan sistem terbaru yang telah diterapkan pada Jeva Bot.</p>
-            </div>
-
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Update Item 1 -->
-                <div class="glass-card p-5 rounded-2xl border border-slate-700/60 hover:border-emerald-500/40 transition-all">
-                    <div class="flex items-center gap-3 mb-3">
-                        <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-sm">
-                            <i class="fa-solid fa-shield-virus"></i>
-                        </div>
-                        <h4 class="font-bold text-white text-base">Anti Sticker Audio</h4>
-                    </div>
-                    <p class="text-xs text-slate-400 leading-relaxed">
-                        Fitur <code class="text-emerald-400 font-mono font-semibold">.antistickersaudio</code> untuk mendeteksi dan memblokir stiker bersuara yang berpotensi spam di grup.
-                    </p>
-                </div>
-
-                <!-- Update Item 2 -->
-                <div class="glass-card p-5 rounded-2xl border border-slate-700/60 hover:border-emerald-500/40 transition-all">
-                    <div class="flex items-center gap-3 mb-3">
-                        <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-sm">
-                            <i class="fa-solid fa-eye-slash"></i>
-                        </div>
-                        <h4 class="font-bold text-white text-base">Anti Status Grup</h4>
-                    </div>
-                    <p class="text-xs text-slate-400 leading-relaxed">
-                        Fitur <code class="text-emerald-400 font-mono font-semibold">.antistatusgc</code> secara otomatis membersihkan status grup yang melanggar aturan.
-                    </p>
-                </div>
-
-                <!-- Update Item 3 -->
-                <div class="glass-card p-5 rounded-2xl border border-slate-700/60 hover:border-purple-500/40 transition-all">
-                    <div class="flex items-center gap-3 mb-3">
-                        <div class="w-8 h-8 rounded-lg bg-purple-500/20 text-purple-400 flex items-center justify-center font-bold text-sm">
-                            <i class="fa-solid fa-gavel"></i>
-                        </div>
-                        <h4 class="font-bold text-white text-base">Mode Hapus, Kick & Combo</h4>
-                    </div>
-                    <p class="text-xs text-slate-400 leading-relaxed">
-                        Fleksibilitas penanganan pelanggaran grup dengan pilihan aksi otomatis: Hapus pesan, Kick pelanggar, atau Mode Combo.
-                    </p>
-                </div>
-
-                <!-- Update Item 4 -->
-                <div class="glass-card p-5 rounded-2xl border border-slate-700/60 hover:border-cyan-500/40 transition-all">
-                    <div class="flex items-center gap-3 mb-3">
-                        <div class="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-bold text-sm">
-                            <i class="fa-solid fa-user-shield"></i>
-                        </div>
-                        <h4 class="font-bold text-white text-base">Deteksi Status & Admin PN/LID</h4>
-                    </div>
-                    <p class="text-xs text-slate-400 leading-relaxed">
-                        Perbaikan presisi deteksi status grup dan deteksi status admin via Phone Number (PN) maupun LID.
-                    </p>
-                </div>
-
-                <!-- Update Item 5 -->
-                <div class="glass-card p-5 rounded-2xl border border-slate-700/60 hover:border-amber-500/40 transition-all">
-                    <div class="flex items-center gap-3 mb-3">
-                        <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold text-sm">
-                            <i class="fa-solid fa-bell"></i>
-                        </div>
-                        <h4 class="font-bold text-white text-base">Peringatan Admin & Native Zapo</h4>
-                    </div>
-                    <p class="text-xs text-slate-400 leading-relaxed">
-                        Peringatan otomatis status untuk Admin & Owner serta penghapusan status cepat melalui integrasi native Zapo.
-                    </p>
-                </div>
-
-                <!-- Update Item 6 -->
-                <div class="glass-card p-5 rounded-2xl border border-slate-700/60 hover:border-pink-500/40 transition-all">
-                    <div class="flex items-center gap-3 mb-3">
-                        <div class="w-8 h-8 rounded-lg bg-pink-500/20 text-pink-400 flex items-center justify-center font-bold text-sm">
-                            <i class="fa-solid fa-sliders"></i>
-                        </div>
-                        <h4 class="font-bold text-white text-base">Integrasi Master Command</h4>
-                    </div>
-                    <p class="text-xs text-slate-400 leading-relaxed">
-                        Integrasi perintah serbaguna <code class="text-pink-400 font-mono font-semibold">.oncek</code>, <code class="text-pink-400 font-mono font-semibold">.on all</code>, dan <code class="text-pink-400 font-mono font-semibold">.off all</code> untuk kontrol instan.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Full Checklist Dropdown Banner -->
-            <div class="mt-8 glass-card p-6 rounded-2xl border border-emerald-500/30">
-                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-slate-800 pb-4 mb-4">
-                    <div class="flex items-center gap-3">
-                        <span class="w-3 h-3 rounded-full bg-emerald-400 animate-ping"></span>
-                        <h3 class="font-bold text-white text-base">Ringkasan Lengkap Revisi System (Versi 1.0)</h3>
-                    </div>
-                    <span class="text-xs font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-3 py-1 rounded-full">
-                        Build SHA256 Verified
-                    </span>
-                </div>
-                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs text-slate-300">
-                    <div class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Anti Sticker Audio (.antistickersaudio)</div>
-                    <div class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Anti Status Grup (.antistatusgc)</div>
-                    <div class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Mode hapus, kick, dan combo</div>
-                    <div class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Perbaikan deteksi status grup</div>
-                    <div class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Perbaikan deteksi admin PN/LID</div>
-                    <div class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Peringatan status admin & owner</div>
-                    <div class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Penghapusan status via native Zapo</div>
-                    <div class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Auto-download bg Monopoli startup</div>
-                    <div class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Optimasi ukuran backup SC</div>
-                    <div class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Integrasi .oncek, .on all & .off all</div>
-                    <div class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Pembaruan SHA256SUMS.txt</div>
-                    <div class="flex items-center gap-2 font-bold text-emerald-400"><i class="fa-solid fa-rocket text-emerald-400"></i> Release Versi 1.0 Ready</div>
-                </div>
-            </div>
-        </div>
+      </div>
     </section>
 
-    <!-- LIVE USER ACTIVITY FEED (LIVE PENGGUNA JALAN) -->
-    <section id="live-feed" class="py-12 bg-slate-900/80 border-y border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 mb-6">
-                <div>
-                    <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-emerald-400">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> Live Activity Feed
-                    </div>
-                    <h2 class="text-2xl font-extrabold text-white mt-1">Aktivitas Pengguna Real-Time</h2>
-                </div>
-                <div class="flex items-center gap-3 bg-slate-800/80 px-4 py-2 rounded-xl border border-slate-700 text-xs text-slate-300">
-                    <span class="flex h-2 w-2 rounded-full bg-emerald-400"></span>
-                    <span>Monitoring Server WhatsApp Active</span>
-                </div>
-            </div>
+    <hr class="border-neutral-200 my-12">
 
-            <!-- Scrollable Live Feed Container -->
-            <div class="glass-card rounded-2xl p-4 border border-slate-700/60 shadow-xl relative overflow-hidden">
-                <div id="live-feed-container" class="space-y-3 max-h-64 overflow-y-auto pr-2 no-scrollbar">
-                    <!-- Dynamic live logs will be prepended here by JS -->
-                </div>
-            </div>
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="mb-16">
+      <h2 class="font-serif-title text-2xl sm:text-3xl text-neutral-900 mb-6">Projects</h2>
+      
+      <div class="bg-white border border-neutral-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+          <div>
+            <h3 class="text-xl font-semibold text-neutral-900">Jeva Bot v1.0</h3>
+            <p class="text-xs font-mono text-neutral-500 mt-0.5">WhatsApp Automation & Security Bot</p>
+          </div>
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 self-start sm:self-center">
+            Active Project
+          </span>
         </div>
+        
+        <p class="text-neutral-600 text-sm leading-relaxed mb-6">
+          WhatsApp Bot multi-fungsi dengan prefix <code class="bg-neutral-100 px-1.5 py-0.5 rounded text-neutral-800 text-xs font-mono">.</code> dilengkapi fitur Anti Sticker Audio, Anti Status Grup, sistem kick/combo otomatis, serta optimasi background startup.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2 border-t border-neutral-100">
+          <a href="https://chat.whatsapp.com/BzdhA0hYT6y77vpKGwSYL1?s=cl&p=i&iam=2" target="_blank" class="text-xs font-semibold text-neutral-900 hover:underline flex items-center gap-1">
+            Join Community GC &rarr;
+          </a>
+        </div>
+      </div>
     </section>
 
-    <!-- Features Section -->
-    <section id="features" class="py-20 bg-slate-900/30 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-xs font-bold uppercase tracking-widest text-emerald-400 mb-2">Fitur Unggulan WhatsApp</h2>
-                <p class="text-3xl sm:text-4xl font-extrabold text-white">Semua Fitur Canggih dalam Satu Bot</p>
-                <p class="text-slate-400 mt-4">Cukup gunakan prefix titik <code class="text-emerald-400 font-mono font-bold bg-slate-800 px-2 py-0.5 rounded">.</code> untuk mengakses semua perintah praktis ini langsung di WhatsApp.</p>
-            </div>
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+      <h2 class="font-serif-title text-2xl sm:text-3xl text-neutral-900 mb-6">Connect</h2>
+      
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <a href="https://instagram.com/whoknowjeva" target="_blank" class="p-4 bg-white border border-neutral-200 rounded-xl flex items-center justify-between hover:border-neutral-400 transition group">
+          <div>
+            <div class="text-xs text-neutral-400 uppercase tracking-wider font-semibold">Instagram</div>
+            <div class="text-sm font-semibold text-neutral-800 group-hover:text-neutral-900">@whoknowjeva</div>
+          </div>
+          <span class="text-neutral-400 group-hover:text-neutral-900 transition">&rarr;</span>
+        </a>
 
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                
-                <!-- Feature 1 -->
-                <div class="glass-card p-8 rounded-2xl hover:border-emerald-500/50 transition-all duration-300 hover:-translate-y-2 group">
-                    <div class="w-14 h-14 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 text-2xl mb-6 group-hover:scale-110 group-hover:bg-emerald-500 group-hover:text-slate-950 transition-all">
-                        <i class="fa-solid fa-robot"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-3">AI Instant Assistant</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">
-                        Tanyakan apa saja pakai perintah <code class="text-emerald-400 font-mono">.ai</code> atau <code class="text-emerald-400 font-mono">.ask</code>. Bot membalas kilat lengkap dengan pemahaman konteks.
-                    </p>
-                </div>
-
-                <!-- Feature 2 -->
-                <div class="glass-card p-8 rounded-2xl hover:border-purple-500/50 transition-all duration-300 hover:-translate-y-2 group">
-                    <div class="w-14 h-14 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 text-2xl mb-6 group-hover:scale-110 group-hover:bg-purple-600 group-hover:text-white transition-all">
-                        <i class="fa-solid fa-note-sticky"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-3">Sticker Maker & GIF</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">
-                        Kirim foto/video lalu ketik <code class="text-purple-400 font-mono">.sticker</code> / <code class="text-purple-400 font-mono">.s</code> untuk mengubahnya jadi stiker animasi tanpa watermark!
-                    </p>
-                </div>
-
-                <!-- Feature 3 -->
-                <div class="glass-card p-8 rounded-2xl hover:border-cyan-500/50 transition-all duration-300 hover:-translate-y-2 group">
-                    <div class="w-14 h-14 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 text-2xl mb-6 group-hover:scale-110 group-hover:bg-cyan-500 group-hover:text-slate-950 transition-all">
-                        <i class="fa-solid fa-download"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-3">Media Downloader HD</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">
-                        Unduh video TikTok tanpa watermark, reels Instagram, lagu Spotify, hingga video YouTube hanya dengan menempel tautan.
-                    </p>
-                </div>
-
-                <!-- Feature 4 -->
-                <div class="glass-card p-8 rounded-2xl hover:border-amber-500/50 transition-all duration-300 hover:-translate-y-2 group">
-                    <div class="w-14 h-14 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 text-2xl mb-6 group-hover:scale-110 group-hover:bg-amber-500 group-hover:text-slate-950 transition-all">
-                        <i class="fa-solid fa-users-gear"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-3">Manajemen Grup Kompleks</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">
-                        Ketik <code class="text-amber-400 font-mono">.hidetag</code>, <code class="text-amber-400 font-mono">.kick</code>, <code class="text-amber-400 font-mono">.group open/close</code>, hingga anti-link otomatis agar grup aman & kondusif.
-                    </p>
-                </div>
-
-                <!-- Feature 5 -->
-                <div class="glass-card p-8 rounded-2xl hover:border-pink-500/50 transition-all duration-300 hover:-translate-y-2 group">
-                    <div class="w-14 h-14 rounded-xl bg-pink-500/10 border border-pink-500/20 flex items-center justify-center text-pink-400 text-2xl mb-6 group-hover:scale-110 group-hover:bg-pink-500 group-hover:text-white transition-all">
-                        <i class="fa-solid fa-wand-magic-sparkles"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-3">HD Upscaler & Tools Foto</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">
-                        Ubah foto buram jadi jernih tajam pakai <code class="text-pink-400 font-mono">.remini</code> atau <code class="text-pink-400 font-mono">.hd</code> serta fitur remove background otomatis.
-                    </p>
-                </div>
-
-                <!-- Feature 6 -->
-                <div class="glass-card p-8 rounded-2xl hover:border-indigo-500/50 transition-all duration-300 hover:-translate-y-2 group">
-                    <div class="w-14 h-14 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 text-2xl mb-6 group-hover:scale-110 group-hover:bg-indigo-600 group-hover:text-white transition-all">
-                        <i class="fa-solid fa-headphones"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-3">Audio & Voice Effect</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">
-                        Ubah suara VN menjadi robot, bass boosted, anime, atau ubah teks menjadi Voice Note (Text-to-Speech) bahasa Indonesia.
-                    </p>
-                </div>
-
-            </div>
+        <div class="p-4 bg-white border border-neutral-200 rounded-xl flex items-center justify-between">
+          <div>
+            <div class="text-xs text-neutral-400 uppercase tracking-wider font-semibold">Discord</div>
+            <div class="text-sm font-semibold text-neutral-800 font-mono">.jeevaa</div>
+          </div>
+          <span class="text-xs bg-neutral-100 text-neutral-600 px-2.5 py-1 rounded-md font-mono">User ID</span>
         </div>
+      </div>
     </section>
 
-    <!-- Interactive Live WA Chat Demo Section -->
-    <section id="demo" class="py-20 relative">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-12">
-                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">Uji Coba WA Interactive</span>
-                <h2 class="text-3xl font-extrabold text-white mt-3">Simulasi Chat WhatsApp Jeva</h2>
-                <p class="text-slate-400 text-sm mt-2">Semua perintah di bawah diawali dengan prefix titik <code class="text-emerald-400 font-mono">.</code></p>
-            </div>
+  </main>
 
-            <!-- WhatsApp Style Chat Box -->
-            <div class="glass-card rounded-2xl border border-slate-700/80 shadow-2xl overflow-hidden flex flex-col h-[520px]">
-                
-                <!-- Chat Window Header (WhatsApp Design) -->
-                <div class="bg-slate-900/90 px-6 py-4 border-b border-slate-800 flex items-center justify-between">
-                    <div class="flex items-center gap-3">
-                        <div class="relative">
-                            <div class="w-10 h-10 rounded-full bg-emerald-500 flex items-center justify-center text-slate-950 font-bold">
-                                <i class="fa-brands fa-whatsapp text-2xl"></i>
-                            </div>
-                            <span class="w-3 h-3 bg-emerald-400 border-2 border-slate-900 rounded-full absolute bottom-0 right-0"></span>
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-sm text-white flex items-center gap-2">
-                                Jeva Bot Official <i class="fa-solid fa-circle-check text-emerald-400 text-xs"></i>
-                            </h4>
-                            <p class="text-xs text-emerald-400 font-mono">085755115903 • Online</p>
-                        </div>
-                    </div>
+  <!-- FOOTER -->
+  <footer class="w-full border-t border-neutral-200 py-6 text-center text-xs text-neutral-500">
+    &copy; 2026 Jeva. All rights reserved.
+  </footer>
 
-                    <button onclick="clearChat()" class="text-xs text-slate-400 hover:text-rose-400 transition-colors flex items-center gap-1.5 px-3 py-1.5 rounded-lg hover:bg-slate-800">
-                        <i class="fa-solid fa-trash-can"></i> Reset Chat
-                    </button>
-                </div>
-
-                <!-- Chat Messages Body -->
-                <div id="chat-box" class="flex-1 p-6 overflow-y-auto space-y-4 bg-slate-950/50">
-                    
-                    <!-- Bot Welcome Message -->
-                    <div class="flex items-start gap-3 max-w-md">
-                        <div class="w-8 h-8 rounded-full bg-emerald-600 flex-shrink-0 flex items-center justify-center text-xs text-white font-bold">
-                            J
-                        </div>
-                        <div class="bg-slate-800 border border-slate-700/60 p-4 rounded-2xl rounded-tl-none text-slate-200 text-sm leading-relaxed">
-                            Halo! 👋 Selamat datang di <strong>Jeva Bot WhatsApp</strong>.<br><br>
-                            Prefix bot adalah titik (<code>.</code>). Silakan coba kirim <code>.menu</code> atau <code>.ai Halo Jeva</code> untuk memulai!
-                            <div class="mt-2 text-[10px] text-slate-400 text-right">Baru saja <i class="fa-solid fa-check-double text-emerald-400"></i></div>
-                        </div>
-                    </div>
-
-                </div>
-
-                <!-- Quick Commands Row -->
-                <div class="px-6 py-2 bg-slate-900/80 border-t border-slate-800/80 flex items-center gap-2 overflow-x-auto no-scrollbar">
-                    <span class="text-xs text-slate-400 whitespace-nowrap font-medium">Klik Perintah:</span>
-                    <button onclick="sendQuickPrompt('.menu')" class="text-xs bg-slate-800 hover:bg-emerald-900/40 border border-slate-700 hover:border-emerald-500/50 text-emerald-300 px-3 py-1.5 rounded-full transition-all whitespace-nowrap font-mono">
-                        .menu
-                    </button>
-                    <button onclick="sendQuickPrompt('.oncek')" class="text-xs bg-slate-800 hover:bg-emerald-900/40 border border-slate-700 hover:border-emerald-500/50 text-emerald-300 px-3 py-1.5 rounded-full transition-all whitespace-nowrap font-mono">
-                        .oncek
-                    </button>
-                    <button onclick="sendQuickPrompt('.on all')" class="text-xs bg-slate-800 hover:bg-purple-900/40 border border-slate-700 hover:border-purple-500/50 text-purple-300 px-3 py-1.5 rounded-full transition-all whitespace-nowrap font-mono">
-                        .on all
-                    </button>
-                    <button onclick="sendQuickPrompt('.antistatusgc')" class="text-xs bg-slate-800 hover:bg-amber-900/40 border border-slate-700 hover:border-amber-500/50 text-amber-300 px-3 py-1.5 rounded-full transition-all whitespace-nowrap font-mono">
-                        .antistatusgc
-                    </button>
-                    <button onclick="sendQuickPrompt('.antistickersaudio')" class="text-xs bg-slate-800 hover:bg-cyan-900/40 border border-slate-700 hover:border-cyan-500/50 text-cyan-300 px-3 py-1.5 rounded-full transition-all whitespace-nowrap font-mono">
-                        .antistickersaudio
-                    </button>
-                    <button onclick="sendQuickPrompt('.ai Halo Jeva')" class="text-xs bg-slate-800 hover:bg-pink-900/40 border border-slate-700 hover:border-pink-500/50 text-pink-300 px-3 py-1.5 rounded-full transition-all whitespace-nowrap font-mono">
-                        .ai [tanya]
-                    </button>
-                </div>
-
-                <!-- Chat Input Form -->
-                <form id="chat-form" onsubmit="handleSendMessage(event)" class="p-4 bg-slate-900 border-t border-slate-800 flex gap-3">
-                    <input type="text" id="chat-input" placeholder="Ketik perintah diawali titik, contoh: .ai atau .menu..." class="flex-1 bg-slate-800 border border-slate-700 focus:border-emerald-500 rounded-xl px-4 py-3 text-sm text-white focus:outline-none transition-all placeholder:text-slate-500 font-mono">
-                    <button type="submit" class="px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:opacity-90 text-slate-950 font-bold text-sm flex items-center gap-2 transition-all active:scale-95">
-                        <span>Kirim</span>
-                        <i class="fa-solid fa-paper-plane text-xs"></i>
-                    </button>
-                </form>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Command Explorer Section -->
-    <section id="commands" class="py-20 bg-slate-900/40 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-12">
-                <h2 class="text-xs font-bold uppercase tracking-widest text-emerald-400 mb-2">Daftar Perintah Bot</h2>
-                <p class="text-3xl sm:text-4xl font-extrabold text-white">Eksplorasi Perintah (Prefix: ".")</p>
-                <p class="text-slate-400 mt-3 text-sm">Klik kartu perintah untuk menyalin kode perintah secara otomatis.</p>
-            </div>
-
-            <!-- Category Filter Tabs -->
-            <div class="flex flex-wrap justify-center gap-2 sm:gap-4 mb-10">
-                <button onclick="filterCommands('all')" class="cmd-tab-btn active px-5 py-2.5 rounded-xl text-sm font-semibold bg-emerald-500 text-slate-950 transition-all shadow-lg" data-category="all">
-                    Semua Perintah
-                </button>
-                <button onclick="filterCommands('ai')" class="cmd-tab-btn px-5 py-2.5 rounded-xl text-sm font-semibold glass-card text-slate-300 hover:text-white transition-all" data-category="ai">
-                    <i class="fa-solid fa-robot mr-1.5 text-emerald-400"></i> AI & Chat
-                </button>
-                <button onclick="filterCommands('media')" class="cmd-tab-btn px-5 py-2.5 rounded-xl text-sm font-semibold glass-card text-slate-300 hover:text-white transition-all" data-category="media">
-                    <i class="fa-solid fa-photo-film mr-1.5 text-purple-400"></i> Media & Sticker
-                </button>
-                <button onclick="filterCommands('group')" class="cmd-tab-btn px-5 py-2.5 rounded-xl text-sm font-semibold glass-card text-slate-300 hover:text-white transition-all" data-category="group">
-                    <i class="fa-solid fa-users-gear mr-1.5 text-amber-400"></i> Fitur Grup
-                </button>
-                <button onclick="filterCommands('info')" class="cmd-tab-btn px-5 py-2.5 rounded-xl text-sm font-semibold glass-card text-slate-300 hover:text-white transition-all" data-category="info">
-                    <i class="fa-solid fa-circle-info mr-1.5 text-cyan-400"></i> Info & Bot
-                </button>
-            </div>
-
-            <!-- Commands Grid -->
-            <div id="command-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                
-                <!-- Cmd Card 1 -->
-                <div class="cmd-card glass-card p-4 rounded-xl hover:border-emerald-500/50 transition-all cursor-pointer flex items-start justify-between group" data-category="ai" onclick="copyCommand('.ai halo jeva')">
-                    <div>
-                        <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 mb-2">AI</span>
-                        <h4 class="font-mono text-emerald-300 font-bold text-base group-hover:text-white">.ai &lt;pertanyaan&gt;</h4>
-                        <p class="text-slate-400 text-xs mt-1">Bertanya ke AI ChatGPT-4o langsung di WhatsApp.</p>
-                    </div>
-                    <i class="fa-regular fa-copy text-slate-500 group-hover:text-emerald-400 transition-colors mt-1"></i>
-                </div>
-
-                <!-- Cmd Card 2 -->
-                <div class="cmd-card glass-card p-4 rounded-xl hover:border-purple-500/50 transition-all cursor-pointer flex items-start justify-between group" data-category="media" onclick="copyCommand('.sticker')">
-                    <div>
-                        <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-purple-500/20 text-purple-300 mb-2">Media</span>
-                        <h4 class="font-mono text-purple-300 font-bold text-base group-hover:text-white">.sticker / .s</h4>
-                        <p class="text-slate-400 text-xs mt-1">Balas gambar/video untuk dijadikan stiker WhatsApp.</p>
-                    </div>
-                    <i class="fa-regular fa-copy text-slate-500 group-hover:text-purple-400 transition-colors mt-1"></i>
-                </div>
-
-                <!-- Cmd Card 3 -->
-                <div class="cmd-card glass-card p-4 rounded-xl hover:border-purple-500/50 transition-all cursor-pointer flex items-start justify-between group" data-category="media" onclick="copyCommand('.tiktok <link>')">
-                    <div>
-                        <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-purple-500/20 text-purple-300 mb-2">Media</span>
-                        <h4 class="font-mono text-purple-300 font-bold text-base group-hover:text-white">.tiktok &lt;url&gt;</h4>
-                        <p class="text-slate-400 text-xs mt-1">Download video TikTok tanpa watermark secara cepat.</p>
-                    </div>
-                    <i class="fa-regular fa-copy text-slate-500 group-hover:text-purple-400 transition-colors mt-1"></i>
-                </div>
-
-                <!-- Cmd Card 4 -->
-                <div class="cmd-card glass-card p-4 rounded-xl hover:border-amber-500/50 transition-all cursor-pointer flex items-start justify-between group" data-category="group" onclick="copyCommand('.antistatusgc')">
-                    <div>
-                        <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 mb-2">Grup v1.0</span>
-                        <h4 class="font-mono text-amber-300 font-bold text-base group-hover:text-white">.antistatusgc</h4>
-                        <p class="text-slate-400 text-xs mt-1">Aktifkan proteksi pembersihan status otomatis di grup WhatsApp.</p>
-                    </div>
-                    <i class="fa-regular fa-copy text-slate-500 group-hover:text-amber-400 transition-colors mt-1"></i>
-                </div>
-
-                <!-- Cmd Card 5 -->
-                <div class="cmd-card glass-card p-4 rounded-xl hover:border-amber-500/50 transition-all cursor-pointer flex items-start justify-between group" data-category="group" onclick="copyCommand('.antistickersaudio')">
-                    <div>
-                        <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 mb-2">Grup v1.0</span>
-                        <h4 class="font-mono text-amber-300 font-bold text-base group-hover:text-white">.antistickersaudio</h4>
-                        <p class="text-slate-400 text-xs mt-1">Cegah pengiriman stiker bersuara yang mengganggu di grup.</p>
-                    </div>
-                    <i class="fa-regular fa-copy text-slate-500 group-hover:text-amber-400 transition-colors mt-1"></i>
-                </div>
-
-                <!-- Cmd Card 6 -->
-                <div class="cmd-card glass-card p-4 rounded-xl hover:border-amber-500/50 transition-all cursor-pointer flex items-start justify-between group" data-category="group" onclick="copyCommand('.on all')">
-                    <div>
-                        <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 mb-2">Grup v1.0</span>
-                        <h4 class="font-mono text-amber-300 font-bold text-base group-hover:text-white">.on all / .off all</h4>
-                        <p class="text-slate-400 text-xs mt-1">Nyalakan atau matikan semua proteksi grup dalam satu perintah.</p>
-                    </div>
-                    <i class="fa-regular fa-copy text-slate-500 group-hover:text-amber-400 transition-colors mt-1"></i>
-                </div>
-
-                <!-- FAQ Item 4 -->
-                <div class="glass-card rounded-xl border border-slate-800 overflow-hidden">
-                    <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left font-semibold text-white flex justify-between items-center gap-4 hover:bg-slate-800/50 transition-colors">
-                        <span>Bagaimana cara bergabung ke Grup & Saluran WhatsApp Jeva Bot?</span>
-                        <i class="fa-solid fa-chevron-down text-emerald-400 transition-transform duration-300"></i>
-                    </button>
-                    <div class="faq-answer hidden px-6 py-4 text-slate-400 text-sm border-t border-slate-800/50 bg-slate-900/40">
-                        Anda dapat langsung mengklik tautan berikut:<br>
-                        • <strong>Grup Official:</strong> <a href="https://chat.whatsapp.com/BzdhA0hYT6y77vpKGwSYL1?s=cl&p=i&iam=2" target="_blank" class="text-emerald-400 underline font-mono">Klik untuk Gabung Grup WA</a><br>
-                        • <strong>Saluran Informasi:</strong> <a href="https://whatsapp.com/channel/0029Va1234567890" target="_blank" class="text-cyan-400 underline font-mono">Klik untuk Gabung Saluran WA</a>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Final Call to Action -->
-    <section class="py-20 relative overflow-hidden">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div class="gradient-border rounded-3xl p-10 md:p-16 relative overflow-hidden">
-                <div class="relative z-10 space-y-6">
-                    <h2 class="text-3xl sm:text-5xl font-extrabold text-white">Ingin Memasukkan Jeva Bot ke Grup WhatsApp Anda?</h2>
-                    <p class="text-slate-300 max-w-2xl mx-auto text-sm sm:text-base">
-                        Sewa bot resmi versi 1.0 dari Owner sekarang juga. Fitur anti-spam & proteksi grup aktif instan 24 jam.
-                    </p>
-                    <div class="pt-4 flex flex-wrap justify-center gap-3">
-                        <a href="https://wa.me/6285755115903" target="_blank" class="px-7 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-2xl shadow-emerald-500/30 transition-all hover:scale-105 active:scale-95 inline-flex items-center justify-center gap-2">
-                            <i class="fa-brands fa-whatsapp text-xl"></i>
-                            Chat Bot (085755115903)
-                        </a>
-                        <a href="https://chat.whatsapp.com/BzdhA0hYT6y77vpKGwSYL1?s=cl&p=i&iam=2" target="_blank" class="px-6 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 font-bold text-sm border border-emerald-500/40 transition-all hover:scale-105 active:scale-95 inline-flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-users text-lg"></i>
-                            Grup WA
-                        </a>
-                        <a href="https://whatsapp.com/channel/0029Va1234567890" target="_blank" class="px-6 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 font-bold text-sm border border-cyan-500/40 transition-all hover:scale-105 active:scale-95 inline-flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-bullhorn text-lg"></i>
-                            Saluran WA
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-slate-950 border-t border-slate-800/80 py-12 text-slate-400 text-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
-            
-            <div class="flex items-center gap-3">
-                <div class="w-8 h-8 rounded-lg bg-emerald-500 flex items-center justify-center text-slate-950 font-bold text-sm">
-                    <i class="fa-brands fa-whatsapp"></i>
-                </div>
-                <span class="text-white font-bold text-base">JEVA BOT WA</span>
-                <span class="text-xs text-slate-500">© 2026 Jeva WhatsApp Bot. Official Developer.</span>
-            </div>
-
-            <div class="flex items-center gap-6 text-xs text-slate-400 font-mono">
-                <span>Bot: 085755115903</span>
-                <span>•</span>
-                <span>Owner: 088987654322</span>
-            </div>
-
-        </div>
-    </footer>
-
-    <!-- JavaScript Interaction Code -->
-    <script>
-        // Mobile Menu Toggle logic
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-
-        document.querySelectorAll('.mobile-link').forEach(link => {
-            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-        });
-
-        // Toast Notification System
-        function showToast(message, iconClass = 'fa-circle-check text-emerald-400') {
-            const toast = document.getElementById('toast');
-            const toastMsg = document.getElementById('toast-msg');
-            const toastIcon = document.getElementById('toast-icon');
-
-            toastMsg.innerText = message;
-            toastIcon.className = `fa-solid ${iconClass} text-lg`;
-
-            toast.classList.remove('translate-y-20', 'opacity-0');
-            toast.classList.add('translate-y-0', 'opacity-100');
-
-            setTimeout(() => {
-                toast.classList.remove('translate-y-0', 'opacity-100');
-                toast.classList.add('translate-y-20', 'opacity-0');
-            }, 3000);
-        }
-
-        // Copy Command Functionality
-        function copyCommand(text) {
-            const tempInput = document.createElement('input');
-            tempInput.value = text;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempInput);
-
-            showToast(`Perintah "${text}" berhasil disalin!`);
-        }
-
-        // Command Filter Tabs
-        function filterCommands(category) {
-            const buttons = document.querySelectorAll('.cmd-tab-btn');
-            const cards = document.querySelectorAll('.cmd-card');
-
-            buttons.forEach(btn => {
-                if (btn.getAttribute('data-category') === category) {
-                    btn.className = 'cmd-tab-btn active px-5 py-2.5 rounded-xl text-sm font-semibold bg-emerald-500 text-slate-950 transition-all shadow-lg';
-                } else {
-                    btn.className = 'cmd-tab-btn px-5 py-2.5 rounded-xl text-sm font-semibold glass-card text-slate-300 hover:text-white transition-all';
-                }
-            });
-
-            cards.forEach(card => {
-                if (category === 'all' || card.getAttribute('data-category') === category) {
-                    card.style.display = 'flex';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-        }
-
-        // Live Interactive WA Chat Simulation
-        const chatBox = document.getElementById('chat-box');
-
-        function appendUserMessage(msg) {
-            const msgHtml = `
-                <div class="flex items-start gap-3 max-w-md ml-auto flex-row-reverse">
-                    <div class="w-8 h-8 rounded-full bg-emerald-700 flex-shrink-0 flex items-center justify-center text-xs text-white font-bold">
-                        Kamu
-                    </div>
-                    <div class="bg-emerald-600/90 text-white p-4 rounded-2xl rounded-tr-none text-sm leading-relaxed shadow-lg font-mono">
-                        ${escapeHtml(msg)}
-                        <div class="mt-1 text-[10px] text-emerald-200 text-right">Baru saja <i class="fa-solid fa-check-double text-emerald-200"></i></div>
-                    </div>
-                </div>
-            `;
-            chatBox.insertAdjacentHTML('beforeend', msgHtml);
-            chatBox.scrollTop = chatBox.scrollHeight;
-        }
-
-        function appendBotMessage(msg) {
-            const msgHtml = `
-                <div class="flex items-start gap-3 max-w-md">
-                    <div class="w-8 h-8 rounded-full bg-emerald-600 flex-shrink-0 flex items-center justify-center text-xs text-white font-bold">
-                        J
-                    </div>
-                    <div class="bg-slate-800 border border-slate-700/60 p-4 rounded-2xl rounded-tl-none text-slate-200 text-sm leading-relaxed shadow-lg">
-                        ${msg}
-                        <div class="mt-1 text-[10px] text-slate-400 text-right">Baru saja <i class="fa-solid fa-check-double text-emerald-400"></i></div>
-                    </div>
-                </div>
-            `;
-            chatBox.insertAdjacentHTML('beforeend', msgHtml);
-            chatBox.scrollTop = chatBox.scrollHeight;
-        }
-
-        function handleSendMessage(e) {
-            e.preventDefault();
-            const input = document.getElementById('chat-input');
-            const userMsg = input.value.trim();
-
-            if (!userMsg) return;
-
-            appendUserMessage(userMsg);
-            input.value = '';
-
-            setTimeout(() => {
-                generateBotResponse(userMsg);
-            }, 500);
-        }
-
-        function sendQuickPrompt(text) {
-            appendUserMessage(text);
-            setTimeout(() => {
-                generateBotResponse(text);
-            }, 500);
-        }
-
-        function generateBotResponse(input) {
-            const text = input.toLowerCase();
-            let botReply = "";
-
-            if (text === '.menu' || text === '.help') {
-                botReply = `
-                <strong>🤖 JEVA BOT WA MENU (v1.0)</strong><br><br>
-                🛡️ <strong>Proteksi Grup (New v1.0):</strong><br>
-                • <code>.antistickersaudio</code> (Block Audio Sticker)<br>
-                • <code>.antistatusgc</code> (Clean Status Grup)<br>
-                • <code>.oncek</code> (Cek status opsi grup)<br>
-                • <code>.on all</code> / <code>.off all</code> (Master switch)<br><br>
-                ✨ <strong>AI & Media:</strong><br>
-                • <code>.ai &lt;pertanyaan&gt;</code><br>
-                • <code>.sticker</code> / <code>.s</code><br>
-                • <code>.tiktok &lt;link&gt;</code><br><br>
-                👥 <strong>Grup Chat:</strong> <a href="https://chat.whatsapp.com/BzdhA0hYT6y77vpKGwSYL1?s=cl&p=i&iam=2" target="_blank" class="text-emerald-400 underline">Klik untuk Gabung</a><br>
-                📞 <strong>Owner:</strong> 088987654322 (<code>.owner</code>)
-                `;
-            } else if (text === '.oncek') {
-                botReply = `
-                📊 <strong>[STATUS OPENS & SYSTEM CHECK v1.0]</strong><br><br>
-                • <strong>Anti Status GC:</strong> <span class="text-emerald-400 font-bold">AKTIF</span> [Mode: Combo]<br>
-                • <strong>Anti Sticker Audio:</strong> <span class="text-emerald-400 font-bold">AKTIF</span><br>
-                • <strong>Deteksi Admin PN/LID:</strong> <span class="text-emerald-400 font-bold">NORMAL</span><br>
-                • <strong>Native Zapo Purge:</strong> <span class="text-emerald-400 font-bold">READY</span><br>
-                • <strong>Auto Background Monopoli:</strong> <span class="text-emerald-400 font-bold">LOADED</span><br>
-                • <strong>SHA256 Status:</strong> Verified ✅
-                `;
-            } else if (text === '.on all') {
-                botReply = `✅ <strong>[MASTER PROTECTION ACTIVATED]</strong><br><br>Semua fitur keamanan v1.0 (<code>.antistatusgc</code>, <code>.antistickersaudio</code>, <code>.antilink</code>, mode combo hapus & kick) telah diaktifkan untuk grup ini!`;
-            } else if (text === '.off all') {
-                botReply = `⚠️ <strong>[MASTER PROTECTION DEACTIVATED]</strong><br><br>Semua fitur proteksi grup dimatikan sementara oleh Admin.`;
-            } else if (text === '.antistatusgc' || text === '.antistickersaudio') {
-                botReply = `🛡️ <strong>[SETTINGS v1.0 UPDATED]</strong><br><br>Modul <code>${escapeHtml(text)}</code> berhasil dikonfigurasi! Mode penanganan aktif: <strong>Hapus + Kick Combo</strong> via Native Zapo.`;
-            } else if (text.startsWith('.ai') || text.startsWith('.ask')) {
-                const query = input.replace(/^\.(ai|ask)/i, '').trim() || 'Halo Jeva Bot';
-                botReply = `<strong>[JEVA AI WA v1.0]</strong> 🤖<br><br>Halo! Menjawab pertanyaan Anda mengenai <em>"${escapeHtml(query)}"</em>:<br><br>Jeva AI menggunakan model GPT-4o yang terintegrasi dengan proteksi server v1.0 secara real-time!`;
-            } else if (text === '.sticker' || text === '.s') {
-                botReply = `🎨 <strong>[JEVA STICKER]</strong><br><br>Mohon kirimkan foto atau GIF terlebih dahulu, lalu balas gambar tersebut menggunakan perintah <code>.sticker</code> untuk diproses menjadi stiker WA tanpa watermark!`;
-            } else if (text === '.owner') {
-                botReply = `📇 <strong>[KONTAK OWNER JEVA BOT]</strong><br><br>• <strong>Nama Owner:</strong> Admin Jeva Official<br>• <strong>WhatsApp:</strong> 088987654322<br>• <strong>Nomor Bot:</strong> 085755115903<br>• <strong>Link GC:</strong> <a href="https://chat.whatsapp.com/BzdhA0hYT6y77vpKGwSYL1?s=cl&p=i&iam=2" target="_blank" class="text-emerald-400 underline">Join Group Official</a>`;
-            } else if (!text.startsWith('.')) {
-                botReply = `⚠️ <strong>Peringatan Prefix:</strong><br>Gunakan titik (<code>.</code>) di awal kata! Contoh: <code>.menu</code> atau <code>.oncek</code>`;
-            } else {
-                botReply = `✅ Perintah <code>${escapeHtml(input)}</code> berhasil dieksekusi di engine Jeva Bot v1.0! Ketik <code>.menu</code> untuk daftar perintah lengkap.`;
-            }
-
-            appendBotMessage(botReply);
-        }
-
-        // LIVE FEED SIMULATION (Pengguna Jalan Real-time dengan perintah v1.0)
-        const samplePhonePrefixes = ['62812', '62857', '62889', '62813', '62852', '62896', '62838', '62878'];
-        const sampleCommands = [
-            { cmd: '.antistatusgc', desc: 'mengaktifkan anti status grup', tag: 'v1.0 Security' },
-            { cmd: '.antistickersaudio', desc: 'memblokir stiker suara', tag: 'v1.0 Security' },
-            { cmd: '.oncek', desc: 'mengecek status opsi grup', tag: 'v1.0 Config' },
-            { cmd: '.on all', desc: 'mengaktifkan semua proteksi', tag: 'v1.0 Combo' },
-            { cmd: '.sticker', desc: 'mengubah foto jadi stiker', tag: 'Sticker' },
-            { cmd: '.ai', desc: 'bertanya ke ChatGPT AI', tag: 'AI' },
-            { cmd: '.tiktok', desc: 'mengunduh video TikTok HD', tag: 'Downloader' },
-            { cmd: '.hidetag', desc: 'tag semua member grup', tag: 'Grup' },
-            { cmd: '.menu', desc: 'melihat daftar menu bot v1.0', tag: 'General' }
-        ];
-
-        function getRandomPhone() {
-            const prefix = samplePhonePrefixes[Math.floor(Math.random() * samplePhonePrefixes.length)];
-            const mid = Math.floor(1000 + Math.random() * 9000);
-            const end = Math.floor(100 + Math.random() * 900);
-            return `${prefix}xxxx${end}`;
-        }
-
-        function createLiveFeedItem() {
-            const container = document.getElementById('live-feed-container');
-            const phone = getRandomPhone();
-            const cmdObj = sampleCommands[Math.floor(Math.random() * sampleCommands.length)];
-            
-            const itemHtml = `
-                <div class="flex items-center justify-between p-3 rounded-xl bg-slate-800/60 border border-slate-700/40 animate-fade-in text-xs">
-                    <div class="flex items-center gap-3">
-                        <div class="w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-mono font-bold">
-                            <i class="fa-brands fa-whatsapp"></i>
-                        </div>
-                        <div>
-                            <span class="font-mono text-emerald-300 font-bold">${phone}</span>
-                            <span class="text-slate-400"> mengeksekusi </span>
-                            <span class="font-mono text-purple-300 font-bold">${cmdObj.cmd}</span>
-                            <span class="text-slate-500 hidden sm:inline">(${cmdObj.desc})</span>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-purple-500/20 text-purple-300 border border-purple-500/30">${cmdObj.tag}</span>
-                        <span class="text-slate-400 font-mono text-[10px]">Baru saja</span>
-                    </div>
-                </div>
-            `;
-
-            container.insertAdjacentHTML('afterbegin', itemHtml);
-
-            // Keep maximum 8 items in log
-            if (container.children.length > 8) {
-                container.removeChild(container.lastElementChild);
-            }
-        }
-
-        // Initialize Live Feed & Periodic Update
-        function startLiveFeed() {
-            // Initial 4 items
-            for (let i = 0; i < 4; i++) {
-                createLiveFeedItem();
-            }
-            // Add continuous live stream
-            setInterval(createLiveFeedItem, 2800);
-        }
-
-        // Animated Statistics Counters
-        function animateCounter(id, target, duration) {
-            const obj = document.getElementById(id);
-            let start = 0;
-            const stepTime = Math.abs(Math.floor(duration / 50));
-            
-            const timer = setInterval(() => {
-                start += Math.ceil(target / 50);
-                if (start >= target) {
-                    obj.innerText = target.toLocaleString('id-ID') + '+';
-                    clearInterval(timer);
-                } else {
-                    obj.innerText = start.toLocaleString('id-ID');
-                }
-            }, stepTime);
-        }
-
-        // Start Scripts on Window Load
-        window.onload = function() {
-            startLiveFeed();
-            animateCounter('stat-servers', 4500, 1200);
-            animateCounter('stat-users', 89200, 1200);
-        };
-    </script>
 </body>
 </html>
