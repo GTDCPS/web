@@ -4,6 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Jeva — Personal Profile</title>
+
+  <!-- Meta Open Graph (Preview Link WhatsApp/IG/Discord) -->
+  <meta property="og:title" content="Jeva — Personal Profile">
+  <meta property="og:description" content="Personal profile Jeva — Developer & Creator Jeva Bot.">
+  <meta property="og:image" content="https://i.imgur.com/52ncJ1J.jpeg">
+  <meta property="og:type" content="website">
+
+  <!-- Favicon Browser -->
+  <link rel="icon" type="image/jpeg" href="https://i.imgur.com/52ncJ1J.jpeg">
+
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,6 +30,11 @@
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-neutral-200">
+
+  <!-- Toast Notifikasi Copy -->
+  <div id="toast" class="fixed bottom-6 right-6 bg-neutral-900 text-white text-xs px-4 py-2.5 rounded-lg shadow-lg opacity-0 pointer-events-none transition-all duration-300 z-50 flex items-center gap-2">
+    <span>✓ Username Discord (.jeevaa) tersalin!</span>
+  </div>
 
   <!-- NAVBAR -->
   <header class="w-full border-b border-neutral-200/80 bg-[#faf9f6]/90 backdrop-blur-md sticky top-0 z-50">
@@ -60,14 +75,14 @@
             Taken by <a href="https://instagram.com/qa.ameyza" target="_blank" class="text-neutral-800 font-medium not-italic hover:underline">Meyza (@qa.ameyza)</a>
           </p>
 
-          <!-- Tombol Gaya Laptop / Desktop -->
+          <!-- Tombol Gaya Desktop -->
           <div class="pt-4 flex flex-wrap gap-3">
             <a href="https://instagram.com/whoknowjeva" target="_blank" class="px-4 py-2 bg-neutral-900 text-white rounded-lg text-sm font-medium hover:bg-neutral-800 transition shadow-sm inline-flex items-center gap-2">
               <span>Instagram</span>
             </a>
-            <a href="#contact" class="px-4 py-2 border border-neutral-300 text-neutral-700 rounded-lg text-sm font-medium hover:bg-neutral-100 transition inline-flex items-center gap-2">
-              <span>Discord</span>
-            </a>
+            <button onclick="copyDiscord()" class="px-4 py-2 border border-neutral-300 text-neutral-700 rounded-lg text-sm font-medium hover:bg-neutral-100 transition inline-flex items-center gap-2">
+              <span>Copy Discord</span>
+            </button>
             <a href="https://chat.whatsapp.com/BzdhA0hYT6y77vpKGwSYL1?s=cl&p=i&iam=2" target="_blank" class="px-4 py-2 border border-neutral-300 text-neutral-700 rounded-lg text-sm font-medium hover:bg-neutral-100 transition inline-flex items-center gap-2">
               <span>Group WhatsApp</span>
             </a>
@@ -97,9 +112,12 @@
           WhatsApp Bot multi-fungsi dengan prefix <code class="bg-neutral-100 px-1.5 py-0.5 rounded text-neutral-800 text-xs font-mono">.</code> dilengkapi fitur Anti Sticker Audio, Anti Status Grup, sistem kick/combo otomatis, serta optimasi background startup.
         </p>
 
-        <div class="flex flex-wrap items-center gap-3 pt-2 border-t border-neutral-100">
-          <a href="https://chat.whatsapp.com/BzdhA0hYT6y77vpKGwSYL1?s=cl&p=i&iam=2" target="_blank" class="text-xs font-semibold text-neutral-900 hover:underline flex items-center gap-1">
-            Join Community GC &rarr;
+        <div class="flex flex-wrap items-center gap-4 pt-2 border-t border-neutral-100">
+          <a href="https://wa.me/6285755115903" target="_blank" class="px-3.5 py-1.5 bg-neutral-900 text-white text-xs font-medium rounded-lg hover:bg-neutral-800 transition inline-flex items-center gap-1.5">
+            <span>Chat Bot</span> &rarr;
+          </a>
+          <a href="https://chat.whatsapp.com/BzdhA0hYT6y77vpKGwSYL1?s=cl&p=i&iam=2" target="_blank" class="text-xs font-semibold text-neutral-700 hover:text-neutral-900 hover:underline">
+            Join Community GC
           </a>
         </div>
       </div>
@@ -118,13 +136,13 @@
           <span class="text-neutral-400 group-hover:text-neutral-900 transition">&rarr;</span>
         </a>
 
-        <div class="p-4 bg-white border border-neutral-200 rounded-xl flex items-center justify-between">
+        <button onclick="copyDiscord()" class="p-4 bg-white border border-neutral-200 rounded-xl flex items-center justify-between hover:border-neutral-400 transition text-left group">
           <div>
             <div class="text-xs text-neutral-400 uppercase tracking-wider font-semibold">Discord</div>
-            <div class="text-sm font-semibold text-neutral-800 font-mono">.jeevaa</div>
+            <div class="text-sm font-semibold text-neutral-800 font-mono group-hover:text-neutral-900">.jeevaa</div>
           </div>
-          <span class="text-xs bg-neutral-100 text-neutral-600 px-2.5 py-1 rounded-md font-mono">User ID</span>
-        </div>
+          <span class="text-xs bg-neutral-100 group-hover:bg-neutral-200 text-neutral-600 px-2.5 py-1 rounded-md font-mono transition">Click to Copy</span>
+        </button>
       </div>
     </section>
 
@@ -135,5 +153,17 @@
     &copy; 2026 Jeva. All rights reserved.
   </footer>
 
+  <script>
+    function copyDiscord() {
+      navigator.clipboard.writeText('.jeevaa');
+      const toast = document.getElementById('toast');
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      toast.classList.add('opacity-100');
+      setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0', 'pointer-events-none');
+      }, 2500);
+    }
+  </script>
 </body>
 </html>
