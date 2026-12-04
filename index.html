@@ -1,309 +1,829 @@
+
 <!DOCTYPE html>
 <html lang="id" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Jeva — Personal Profile</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jeva — Independent Developer</title>
+  <meta name="description" content="Personal website Jeva, independent developer yang berfokus pada automation, backend, bot, dan web development.">
+  <meta name="author" content="Jeva">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="robots" content="index, follow">
 
-  <!-- Meta Open Graph -->
-  <meta property="og:title" content="Jeva — Personal Profile">
-  <meta property="og:description" content="Personal profile Jeva — Developer & Creator Jeva Bot.">
+  <meta property="og:title" content="Jeva — Independent Developer">
+  <meta property="og:description" content="Mengenal Jeva, project, teknologi, dan perjalanan di dunia software development.">
   <meta property="og:image" content="https://i.imgur.com/52ncJ1J.jpeg">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jeva.my.id/">
+  <meta property="og:locale" content="id_ID">
 
-  <!-- Favicon Browser -->
   <link rel="icon" type="image/jpeg" href="https://i.imgur.com/52ncJ1J.jpeg">
-
-  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+
   <style>
+    :root {
+      color-scheme: light;
+      --background: #faf9f6;
+      --foreground: #262626;
+      --muted: #737373;
+      --border: #e5e5e5;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #faf9f6;
-      color: #262626;
+      background: var(--background);
+      color: var(--foreground);
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
-    .font-serif-title {
-      font-family: 'Newsreader', serif;
+
+    .font-serif-title { font-family: 'Newsreader', serif; }
+
+    ::selection {
+      background: #e5e5e5;
+      color: #171717;
+    }
+
+    a, button { -webkit-tap-highlight-color: transparent; }
+
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 2px solid #737373;
+      outline-offset: 4px;
+    }
+
+    .section-label {
+      font-size: 10px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: #a3a3a3;
+      font-weight: 700;
+    }
+
+    .project-card, .stat-card, .showcase-card, .social-card {
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, background .2s ease;
+    }
+
+    .project-card:hover, .stat-card:hover, .showcase-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(0,0,0,.045);
+      border-color: #d4d4d4;
+    }
+
+    .social-card:hover {
+      background: #fafafa;
+      border-color: #a3a3a3;
+    }
+
+    .profile-image { transition: transform .4s ease; }
+    .profile-frame:hover .profile-image { transform: scale(1.04); }
+
+    .toast {
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: all .25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .online-indicator {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 0 rgba(34,197,94,.4);
+      animation: onlinePulse 1.8s infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes onlinePulse {
+      0% { box-shadow: 0 0 0 0 rgba(34,197,94,.35); }
+      70% { box-shadow: 0 0 0 6px rgba(34,197,94,0); }
+      100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
+    }
+
+    .showcase-image {
+      transition: transform .45s ease;
+    }
+
+    .showcase-card:hover .showcase-image {
+      transform: scale(1.045);
+    }
+
+    .timeline-line {
+      position: absolute;
+      left: 7px;
+      top: 12px;
+      bottom: 12px;
+      width: 1px;
+      background: #e5e5e5;
+    }
+
+    .timeline-dot {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #faf9f6;
+      border: 3px solid #a3a3a3;
+      position: relative;
+      z-index: 1;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .tech-tag {
+      transition: background .2s ease, border-color .2s ease, transform .2s ease;
+    }
+
+    .tech-tag:hover {
+      background: #f5f5f4;
+      border-color: #a3a3a3;
+      transform: translateY(-2px);
+    }
+
+    .gallery-modal {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .2s ease, visibility .2s ease;
+    }
+
+    .gallery-modal.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .gallery-modal img {
+      max-height: 80vh;
+      max-width: 92vw;
+      object-fit: contain;
+    }
+
+    .guestbook-entry + .guestbook-entry {
+      border-top: 1px solid #f0f0f0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between selection:bg-neutral-200">
 
-  <!-- Toast Notifikasi Copy -->
-  <div id="toast" class="fixed bottom-6 right-6 bg-neutral-900 text-white text-xs px-4 py-2.5 rounded-lg shadow-lg opacity-0 pointer-events-none transition-all duration-300 z-50 flex items-center gap-2">
-    <span>✓ Username Discord (.jeevaa) tersalin!</span>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOAST -->
+  <div id="toast" role="status" aria-live="polite"
+    class="toast fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] bg-neutral-900 text-white text-xs px-5 py-3 rounded-xl shadow-xl whitespace-nowrap">
+    <span id="toast-message">Berhasil!</span>
+  </div>
+
+  <!-- IMAGE VIEWER -->
+  <div id="gallery-modal" class="gallery-modal fixed inset-0 z-[90] bg-black/90 flex items-center justify-center p-4"
+    onclick="closeGallery()">
+    <button type="button" onclick="closeGallery()" aria-label="Close image"
+      class="absolute top-5 right-6 text-white text-3xl font-light hover:opacity-70">×</button>
+    <img id="gallery-modal-image" src="" alt="Project screenshot" class="rounded-lg shadow-2xl"
+      onclick="event.stopPropagation()">
   </div>
 
   <!-- NAVBAR -->
-  <header class="w-full border-b border-neutral-200/80 bg-[#faf9f6]/90 backdrop-blur-md sticky top-0 z-50">
-    <div class="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
-      <a href="#" class="font-serif-title text-2xl font-medium tracking-tight text-neutral-900 hover:opacity-80 transition">Jeva</a>
-      
-      <nav class="flex items-center gap-5 sm:gap-7 text-xs sm:text-sm font-medium text-neutral-600">
-        <a href="#about" class="hover:text-neutral-900 transition underline-offset-4 hover:underline">About</a>
-        <a href="#projects" class="hover:text-neutral-900 transition underline-offset-4 hover:underline">Projects</a>
-        <a href="#skills" class="hover:text-neutral-900 transition underline-offset-4 hover:underline">Skills</a>
-        <a href="#contact" class="hover:text-neutral-900 transition underline-offset-4 hover:underline">Contact</a>
+  <header class="sticky top-0 z-50 w-full border-b border-neutral-200/80 bg-[#faf9f6]/90 backdrop-blur-xl">
+    <div class="max-w-4xl mx-auto px-6 h-[68px] flex items-center justify-between">
+      <a href="#home" class="font-serif-title text-2xl font-medium tracking-tight text-neutral-900 hover:opacity-70 transition">
+        Jeva<span class="text-neutral-400">.</span>
+      </a>
+
+      <nav aria-label="Main navigation"
+        class="flex items-center gap-3 sm:gap-6 text-[10px] sm:text-xs font-medium text-neutral-500 overflow-x-auto">
+        <a href="#about" class="hover:text-neutral-900 transition">About</a>
+        <a href="#building" class="hover:text-neutral-900 transition">Building</a>
+        <a href="#projects" class="hover:text-neutral-900 transition">Projects</a>
+        <a href="#skills" class="hover:text-neutral-900 transition">Skills</a>
+        <a href="#contact" class="hover:text-neutral-900 transition">Contact</a>
       </nav>
     </div>
   </header>
 
-  <main class="max-w-4xl mx-auto px-6 py-10 sm:py-16 w-full flex-1">
-    
-    <!-- HERO / ABOUT SECTION -->
-    <section id="about" class="mb-14 sm:mb-16">
-      <h1 class="font-serif-title text-4xl sm:text-5xl md:text-6xl text-neutral-900 mb-8 font-normal tracking-tight">
-        Nice to meet you
-      </h1>
+  <main id="home" class="max-w-4xl mx-auto px-6 pt-12 sm:pt-20 pb-16 w-full flex-1">
 
-      <div class="flex flex-col sm:flex-row items-start gap-6 sm:gap-10">
-        <!-- Foto Profil Nyamping -->
-        <div class="w-32 h-32 sm:w-36 sm:h-36 md:w-40 md:h-40 shrink-0 rounded-2xl overflow-hidden border border-neutral-200 shadow-sm bg-neutral-100">
-          <img src="https://i.imgur.com/52ncJ1J.jpeg" alt="Jeva Profile" class="w-full h-full object-cover">
+    <!-- HERO -->
+    <section id="about" class="mb-16 sm:mb-20">
+      <div class="mb-9">
+        <div class="inline-flex items-center gap-2 mb-5">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span class="text-[11px] font-medium text-neutral-500 tracking-wide">Independent Developer</span>
         </div>
 
-        <!-- Teks Bio & Detail -->
-        <div class="flex-1 space-y-4 text-neutral-600 text-sm sm:text-base leading-relaxed">
-          <p>
-            Halo, saya <strong class="text-neutral-900 font-semibold">Jeva</strong>, seorang independent developer yang memiliki ketertarikan pada dunia teknologi dan pengembangan perangkat lunak. Saya senang mengeksplorasi ide, membangun sistem otomatisasi, mengembangkan bot, serta menciptakan solusi web yang fungsional dan efisien.
-          </p>
-          <p>
-            Saya berfokus pada WhatsApp automation, backend development, dan web development, sambil terus belajar dan mengembangkan berbagai project secara mandiri.
-          </p>
+        <h1 class="font-serif-title text-5xl sm:text-6xl md:text-7xl leading-[1.05] tracking-tight text-neutral-900">
+          Hey, I'm Jeva<span class="text-neutral-400">.</span>
+        </h1>
 
-          <!-- Info Cards (Birthdate, Status, Focus) -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3">
-            <div class="p-3 bg-white border border-neutral-200/80 rounded-xl">
-              <div class="text-[10px] font-mono uppercase tracking-wider text-neutral-400 font-semibold mb-0.5">Birthdate</div>
-              <div class="text-xs sm:text-sm font-semibold text-neutral-800">28 November 2007</div>
-            </div>
-            <div class="p-3 bg-white border border-neutral-200/80 rounded-xl">
-              <div class="text-[10px] font-mono uppercase tracking-wider text-neutral-400 font-semibold mb-0.5">Status</div>
-              <div class="text-xs sm:text-sm font-semibold text-neutral-800">Developer & Student</div>
-            </div>
-            <div class="p-3 bg-white border border-neutral-200/80 rounded-xl">
-              <div class="text-[10px] font-mono uppercase tracking-wider text-neutral-400 font-semibold mb-0.5">Focus</div>
-              <div class="text-xs sm:text-sm font-semibold text-neutral-800">Node.js, Automation & Web UI</div>
-            </div>
+        <p class="text-sm sm:text-base text-neutral-500 mt-4 max-w-xl leading-relaxed">
+          Building things with code, exploring ideas, and turning them into something useful.
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-start gap-7 sm:gap-10">
+        <div class="profile-frame w-32 h-32 sm:w-40 sm:h-40 shrink-0 rounded-2xl overflow-hidden border border-neutral-200 shadow-sm bg-neutral-100">
+          <img src="https://i.imgur.com/52ncJ1J.jpeg" alt="Foto profil Jeva"
+            width="160" height="160" fetchpriority="high" class="profile-image w-full h-full object-cover">
+        </div>
+
+        <div class="flex-1">
+          <div class="space-y-4 text-neutral-600 text-sm sm:text-[15px] leading-[1.9]">
+            <p>
+              Halo, saya <strong class="text-neutral-900 font-semibold">Jeva</strong>,
+              seorang independent developer yang memiliki ketertarikan pada dunia teknologi dan pengembangan perangkat lunak.
+              Saya senang mengeksplorasi ide, membangun sistem otomatisasi, mengembangkan bot, serta menciptakan solusi web yang fungsional.
+            </p>
+            <p>
+              Saat ini, saya berfokus pada WhatsApp automation, backend development, dan web development, sambil terus belajar dan mengembangkan berbagai project secara mandiri.
+            </p>
           </div>
 
-          <!-- Tombol Aksi Gaya Desktop -->
-          <div class="pt-4 flex flex-wrap items-center gap-2.5 sm:gap-3">
-            <a href="https://instagram.com/whoknowjeva" target="_blank" class="px-4 py-2 bg-neutral-900 text-white rounded-lg text-xs sm:text-sm font-medium hover:bg-neutral-800 transition shadow-sm">
-              Instagram
+          <!-- PERSONAL DETAILS: INLINE -->
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mt-7 text-xs text-neutral-500">
+            <span class="font-semibold text-neutral-800">Independent Developer</span>
+            <span class="text-neutral-300">/</span>
+            <span>Automation & Backend</span>
+            <span class="text-neutral-300">/</span>
+            <span>Based in Indonesia</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 mt-7">
+            <a href="https://instagram.com/whoknowjeva" target="_blank" rel="noopener noreferrer"
+              class="px-4 py-2.5 bg-neutral-900 text-white rounded-lg text-xs font-semibold hover:bg-neutral-700 transition">
+              Instagram ↗
             </a>
-            <button onclick="copyDiscord()" class="px-4 py-2 border border-neutral-300 text-neutral-700 rounded-lg text-xs sm:text-sm font-medium hover:bg-neutral-100 transition">
+
+            <button type="button" onclick="copyDiscord()"
+              class="px-4 py-2.5 border border-neutral-300 text-neutral-700 rounded-lg text-xs font-semibold hover:bg-neutral-100 transition">
               Copy Discord
             </button>
-            <a href="#personal-life" class="px-4 py-2 border border-neutral-300 text-neutral-700 rounded-lg text-xs sm:text-sm font-medium hover:bg-neutral-100 transition">
+
+            <a href="#personal-life"
+              class="px-4 py-2.5 border border-neutral-300 text-neutral-700 rounded-lg text-xs font-semibold hover:bg-neutral-100 transition">
               Personal Life
             </a>
-            <a href="https://chat.whatsapp.com/BzdhA0hYT6y77vpKGwSYL1?s=cl&p=i&iam=2" target="_blank" class="px-4 py-2 border border-neutral-300 text-neutral-700 rounded-lg text-xs sm:text-sm font-medium hover:bg-neutral-100 transition">
-              Group WhatsApp
-            </a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- PERSONAL LIFE SECTION -->
-    <section id="personal-life" class="mb-14 sm:mb-16">
-      <div class="bg-white border border-neutral-200 rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+    <!-- PERSONAL LIFE -->
+    <section id="personal-life" class="mb-16 sm:mb-20">
+      <div class="bg-white border border-neutral-200 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
         <div>
-          <span class="text-[11px] font-mono uppercase tracking-wider text-neutral-400 font-semibold">Personal Life</span>
-          <h2 class="font-serif-title text-2xl sm:text-3xl text-neutral-900 mt-1">Taken by Meyza</h2>
-          <p class="text-neutral-500 text-xs sm:text-sm mt-1">Special highlight & relationship connection.</p>
+          <span class="section-label">A little about my life</span>
+          <h2 class="font-serif-title text-3xl sm:text-4xl text-neutral-900 mt-2">Taken by Meyza.</h2>
+          <p class="text-neutral-500 text-xs sm:text-sm mt-2 leading-relaxed">A special part of my personal life.</p>
         </div>
-        <a href="https://instagram.com/qa.ameyza" target="_blank" class="px-4 py-2 rounded-lg bg-neutral-900 text-white text-xs sm:text-sm font-medium hover:bg-neutral-800 transition self-start sm:self-center">
-          @qa.ameyza &rarr;
+
+        <a href="https://instagram.com/qa.ameyza" target="_blank" rel="noopener noreferrer"
+          class="px-4 py-2.5 rounded-lg bg-neutral-900 text-white text-xs font-semibold hover:bg-neutral-700 transition whitespace-nowrap">
+          @qa.ameyza ↗
         </a>
       </div>
     </section>
 
-    <hr class="border-neutral-200 mb-14 sm:mb-16">
+    <div class="border-t border-neutral-200 mb-16 sm:mb-20"></div>
 
-    <!-- PROJECTS SECTION -->
-    <section id="projects" class="mb-14 sm:mb-16">
-      <h2 class="font-serif-title text-2xl sm:text-3xl text-neutral-900 mb-6">Projects</h2>
-      
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        
-        <!-- Project 1: Jeva Bot v1.0 -->
-        <div class="bg-white border border-neutral-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="text-xs font-mono text-neutral-400">WhatsApp Bot</span>
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                Active: <span id="bot-active-counter" class="font-mono font-semibold">1,248</span> users
-              </span>
-            </div>
-            <h3 class="text-xl font-semibold text-neutral-900 mb-2">Jeva Bot v1.0</h3>
-            <p class="text-neutral-600 text-xs sm:text-sm leading-relaxed mb-6">
-              WhatsApp Bot multi-fungsi dengan prefix <code class="bg-neutral-100 px-1.5 py-0.5 rounded text-neutral-800 text-xs font-mono">.</code> dilengkapi fitur Anti Sticker Audio, Anti Status Grup, sistem kick/combo otomatis, serta optimasi background startup.
-            </p>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-neutral-100">
-            <a href="https://wa.me/6285755115903" target="_blank" class="px-3.5 py-1.5 bg-neutral-900 text-white text-xs font-medium rounded-lg hover:bg-neutral-800 transition inline-flex items-center gap-1">
-              Chat Bot &rarr;
-            </a>
-            <a href="https://chat.whatsapp.com/BzdhA0hYT6y77vpKGwSYL1?s=cl&p=i&iam=2" target="_blank" class="text-xs font-semibold text-neutral-700 hover:text-neutral-900 hover:underline">
-              Join Community GC
-            </a>
-          </div>
+    <!-- CURRENTLY BUILDING -->
+    <section id="building" class="mb-16 sm:mb-20">
+      <div class="flex items-end justify-between mb-7">
+        <div>
+          <span class="section-label">Behind the scenes</span>
+          <h2 class="font-serif-title text-3xl sm:text-4xl text-neutral-900 mt-2">Currently Building</h2>
         </div>
-
-        <!-- Project 2: GTID (Growtopia Private Server) -->
-        <div class="bg-white border border-neutral-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="text-xs font-mono text-neutral-400">Game Server • C++ / Backend</span>
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span id="gtid-online-counter" class="font-mono font-semibold">3,420</span> Online
-              </span>
-            </div>
-            <h3 class="text-xl font-semibold text-neutral-900 mb-2">GTID (Growtopia Private Server)</h3>
-            <p class="text-neutral-600 text-xs sm:text-sm leading-relaxed mb-6">
-              Growtopia Private Server yang dikembangkan untuk menghadirkan pengalaman bermain yang seru, fitur menarik, serta komunitas yang nyaman. Terus berkembang untuk memberikan pengalaman terbaik bagi seluruh pemain.
-            </p>
-          </div>
-
-          <div class="pt-4 border-t border-neutral-100">
-            <div class="flex flex-wrap gap-1.5 text-[11px] font-mono text-neutral-600">
-              <span class="px-2 py-0.5 bg-neutral-100 rounded border border-neutral-200">C++</span>
-              <span class="px-2 py-0.5 bg-neutral-100 rounded border border-neutral-200">Networking</span>
-              <span class="px-2 py-0.5 bg-neutral-100 rounded border border-neutral-200">Game Server</span>
-              <span class="px-2 py-0.5 bg-neutral-100 rounded border border-neutral-200">MySQL</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 3: Mount Teduh (Roblox Game) -->
-        <div class="bg-white border border-neutral-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="text-xs font-mono text-neutral-400">Roblox Game • Lua</span>
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span id="roblox-online-counter" class="font-mono font-semibold">412</span> Playing
-              </span>
-            </div>
-            <h3 class="text-xl font-semibold text-neutral-900 mb-2">Mount Teduh (Roblox)</h3>
-            <p class="text-neutral-600 text-xs sm:text-sm leading-relaxed mb-6">
-              Game petualangan simulasi pendakian gunung di Roblox dengan pengalaman imersif, pemandangan visual realistis, serta tempat kumpulnya komunitas gamer.
-            </p>
-          </div>
-
-          <div class="pt-4 border-t border-neutral-100">
-            <div class="flex flex-wrap gap-1.5 text-[11px] font-mono text-neutral-600">
-              <span class="px-2 py-0.5 bg-neutral-100 rounded border border-neutral-200">Lua</span>
-              <span class="px-2 py-0.5 bg-neutral-100 rounded border border-neutral-200">Roblox Studio</span>
-              <span class="px-2 py-0.5 bg-neutral-100 rounded border border-neutral-200">Game Design</span>
-              <span class="px-2 py-0.5 bg-neutral-100 rounded border border-neutral-200">3D Modeling</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 4: Minimalist Portfolio -->
-        <div class="bg-white border border-neutral-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="text-xs font-mono text-neutral-400">Design & Code • Web</span>
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-neutral-100 text-neutral-700 border border-neutral-200">
-                Live
-              </span>
-            </div>
-            <h3 class="text-xl font-semibold text-neutral-900 mb-2">Minimalist Portfolio</h3>
-            <p class="text-neutral-600 text-xs sm:text-sm leading-relaxed mb-4">
-              A clean, responsive personal website focused on elegant typography, fast loading times, and intuitive layout presentation.
-            </p>
-          </div>
-
-          <div class="pt-4 border-t border-neutral-100">
-            <div class="flex flex-wrap gap-1.5 text-[11px] font-mono text-neutral-600">
-              <span class="px-2 py-0.5 bg-neutral-100 rounded border border-neutral-200">HTML5</span>
-              <span class="px-2 py-0.5 bg-neutral-100 rounded border border-neutral-200">Tailwind CSS</span>
-              <span class="px-2 py-0.5 bg-neutral-100 rounded border border-neutral-200">JavaScript</span>
-            </div>
-          </div>
-        </div>
-
+        <span class="text-[10px] text-neutral-400 font-mono">IN PROGRESS</span>
       </div>
-    </section>
 
-    <!-- SKILLS & TOOLS SECTION -->
-    <section id="skills" class="mb-14 sm:mb-16">
-      <h2 class="font-serif-title text-2xl sm:text-3xl text-neutral-900 mb-6">Skills & Tools</h2>
-      
-      <div class="bg-white border border-neutral-200 rounded-2xl p-6 shadow-sm space-y-6">
-        <div>
-          <div class="text-xs font-mono uppercase tracking-wider text-neutral-400 font-semibold mb-3">Languages & Backend</div>
-          <div class="flex flex-wrap gap-2 text-xs sm:text-sm font-medium text-neutral-700">
-            <span class="px-3 py-1.5 bg-neutral-100 border border-neutral-200 rounded-lg">Node.js</span>
-            <span class="px-3 py-1.5 bg-neutral-100 border border-neutral-200 rounded-lg">JavaScript (ES6+)</span>
-            <span class="px-3 py-1.5 bg-neutral-100 border border-neutral-200 rounded-lg">HTML5</span>
-            <span class="px-3 py-1.5 bg-neutral-100 border border-neutral-200 rounded-lg">CSS3</span>
-            <span class="px-3 py-1.5 bg-neutral-100 border border-neutral-200 rounded-lg">REST APIs</span>
+      <div class="bg-white border border-neutral-200 rounded-2xl p-6 sm:p-7">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-neutral-100">
+          <div>
+            <div class="flex items-center gap-2 mb-2">
+              <span class="online-indicator"></span>
+              <span class="text-[10px] font-mono uppercase tracking-wider text-neutral-400">Personal Development</span>
+            </div>
+            <h3 class="text-lg font-semibold text-neutral-900">Jeva Bot</h3>
+            <p class="text-xs text-neutral-500 mt-1">WhatsApp automation & interactive tools.</p>
           </div>
+          <span class="text-[10px] font-semibold px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100 w-fit">
+            Ongoing Development
+          </span>
         </div>
 
-        <div>
-          <div class="text-xs font-mono uppercase tracking-wider text-neutral-400 font-semibold mb-3">Automation & Frameworks</div>
-          <div class="flex flex-wrap gap-2 text-xs sm:text-sm font-medium text-neutral-700">
-            <span class="px-3 py-1.5 bg-neutral-100 border border-neutral-200 rounded-lg">Baileys (WhatsApp Web API)</span>
-            <span class="px-3 py-1.5 bg-neutral-100 border border-neutral-200 rounded-lg">Express.js</span>
-            <span class="px-3 py-1.5 bg-neutral-100 border border-neutral-200 rounded-lg">Tailwind CSS</span>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-5 border-b border-neutral-100">
+          <div>
+            <div class="text-[10px] font-mono uppercase tracking-wider text-neutral-400 mb-2">Game Server</div>
+            <h3 class="text-lg font-semibold text-neutral-900">GTID / JEEVAA GTPS</h3>
+            <p class="text-xs text-neutral-500 mt-1">GrowSoft server customization and Lua scripting.</p>
           </div>
+          <span class="text-[10px] font-semibold px-3 py-1.5 rounded-full bg-neutral-100 text-neutral-600 border border-neutral-200 w-fit">
+            Project Development
+          </span>
         </div>
 
-        <div>
-          <div class="text-xs font-mono uppercase tracking-wider text-neutral-400 font-semibold mb-3">Developer Tools</div>
-          <div class="flex flex-wrap gap-2 text-xs sm:text-sm font-medium text-neutral-700">
-            <span class="px-3 py-1.5 bg-neutral-100 border border-neutral-200 rounded-lg">Git</span>
-            <span class="px-3 py-1.5 bg-neutral-100 border border-neutral-200 rounded-lg">GitHub</span>
-            <span class="px-3 py-1.5 bg-neutral-100 border border-neutral-200 rounded-lg">VS Code</span>
-            <span class="px-3 py-1.5 bg-neutral-100 border border-neutral-200 rounded-lg">Vercel</span>
-            <span class="px-3 py-1.5 bg-neutral-100 border border-neutral-200 rounded-lg">NPM</span>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-5">
+          <div>
+            <div class="text-[10px] font-mono uppercase tracking-wider text-neutral-400 mb-2">Web Development</div>
+            <h3 class="text-lg font-semibold text-neutral-900">Personal Website</h3>
+            <p class="text-xs text-neutral-500 mt-1">Improving this portfolio and exploring new ideas.</p>
           </div>
+          <span class="text-[10px] font-semibold px-3 py-1.5 rounded-full bg-neutral-100 text-neutral-600 border border-neutral-200 w-fit">
+            Continuous Improvement
+          </span>
         </div>
       </div>
     </section>
 
-    <!-- CONTACT SECTION -->
-    <section id="contact">
-      <h2 class="font-serif-title text-2xl sm:text-3xl text-neutral-900 mb-6">Connect</h2>
-      
+    <!-- PROJECTS -->
+    <section id="projects" class="mb-16 sm:mb-20">
+      <div class="flex items-end justify-between mb-7">
+        <div>
+          <span class="section-label">What I've been working on</span>
+          <h2 class="font-serif-title text-3xl sm:text-4xl text-neutral-900 mt-2">Selected Projects</h2>
+        </div>
+        <span class="text-[11px] text-neutral-400 font-mono">04 Projects</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+        <!-- PROJECT 01 -->
+        <article class="project-card bg-white border border-neutral-200 rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <span class="text-[11px] font-mono text-neutral-400">01 / WHATSAPP AUTOMATION</span>
+              <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100">Personal Project</span>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Jeva Bot</h3>
+            <p class="text-neutral-500 text-xs sm:text-sm leading-[1.9] mb-6">
+              Bot WhatsApp multifungsi yang dikembangkan untuk membantu berbagai kebutuhan pengguna melalui sistem otomatisasi, fitur interaktif, pengelolaan grup, dan berbagai tools praktis.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-neutral-100 flex flex-wrap items-center gap-3">
+            <a href="https://wa.me/6285755115903" target="_blank" rel="noopener noreferrer"
+              class="px-3.5 py-2 bg-neutral-900 text-white text-xs font-semibold rounded-lg hover:bg-neutral-700 transition">Chat Bot ↗</a>
+            <a href="https://chat.whatsapp.com/BzdhA0hYT6y77vpKGwSYL1?s=cl&p=i&iam=2" target="_blank" rel="noopener noreferrer"
+              class="text-xs font-semibold text-neutral-600 hover:text-neutral-900 transition">Community ↗</a>
+          </div>
+        </article>
+
+        <!-- PROJECT 02 -->
+        <article class="project-card bg-white border border-neutral-200 rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <span class="text-[11px] font-mono text-neutral-400">02 / GAME SERVER</span>
+              <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-600 border border-neutral-200">Private Server</span>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">GTID / JEEVAA GTPS</h3>
+            <p class="text-neutral-500 text-xs sm:text-sm leading-[1.9] mb-6">
+              Project Growtopia Private Server berbasis GrowSoft yang dikembangkan untuk menghadirkan pengalaman bermain yang menarik melalui fitur kustom, pengelolaan server, dan komunitas pemain.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-neutral-100">
+            <div class="flex flex-wrap gap-1.5 text-[11px] font-mono text-neutral-600">
+              <span class="px-2.5 py-1 bg-neutral-100 rounded-md border border-neutral-200">GrowSoft</span>
+              <span class="px-2.5 py-1 bg-neutral-100 rounded-md border border-neutral-200">Lua</span>
+              <span class="px-2.5 py-1 bg-neutral-100 rounded-md border border-neutral-200">Game Server</span>
+              <span class="px-2.5 py-1 bg-neutral-100 rounded-md border border-neutral-200">Server Management</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 03 -->
+        <article class="project-card bg-white border border-neutral-200 rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <span class="text-[11px] font-mono text-neutral-400">03 / GAME DEVELOPMENT</span>
+              <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-600 border border-neutral-200">Game Project</span>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Mount Teduh</h3>
+            <p class="text-neutral-500 text-xs sm:text-sm leading-[1.9] mb-6">
+              Project game petualangan pendakian gunung di Roblox yang menggabungkan eksplorasi, pengalaman bermain bersama, dan suasana alam dalam dunia virtual.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-neutral-100">
+            <div class="flex flex-wrap gap-1.5 text-[11px] font-mono text-neutral-600">
+              <span class="px-2.5 py-1 bg-neutral-100 rounded-md border border-neutral-200">Lua</span>
+              <span class="px-2.5 py-1 bg-neutral-100 rounded-md border border-neutral-200">Roblox Studio</span>
+              <span class="px-2.5 py-1 bg-neutral-100 rounded-md border border-neutral-200">Game Design</span>
+              <span class="px-2.5 py-1 bg-neutral-100 rounded-md border border-neutral-200">3D</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 04 -->
+        <article class="project-card bg-white border border-neutral-200 rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <span class="text-[11px] font-mono text-neutral-400">04 / WEB DEVELOPMENT</span>
+              <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100">Live Website</span>
+            </div>
+            <h3 class="text-xl font-semibold text-neutral-900 mb-3">Jeva Personal Website</h3>
+            <p class="text-neutral-500 text-xs sm:text-sm leading-[1.9] mb-6">
+              Website personal yang dirancang dengan pendekatan minimalis, tipografi elegan, tampilan responsif, dan navigasi sederhana untuk memperkenalkan profil serta berbagai project.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-neutral-100 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-1.5 text-[11px] font-mono text-neutral-600">
+              <span class="px-2.5 py-1 bg-neutral-100 rounded-md border border-neutral-200">HTML</span>
+              <span class="px-2.5 py-1 bg-neutral-100 rounded-md border border-neutral-200">Tailwind CSS</span>
+              <span class="px-2.5 py-1 bg-neutral-100 rounded-md border border-neutral-200">JavaScript</span>
+            </div>
+            <a href="https://jeva.my.id/" target="_blank" rel="noopener noreferrer"
+              class="text-xs font-semibold text-neutral-700 hover:text-neutral-950">Visit ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROJECT SHOWCASE -->
+    <section id="showcase" class="mb-16 sm:mb-20">
+      <div class="flex items-end justify-between mb-7">
+        <div>
+          <span class="section-label">A closer look at my work</span>
+          <h2 class="font-serif-title text-3xl sm:text-4xl text-neutral-900 mt-2">Project Showcase</h2>
+        </div>
+        <span class="text-[10px] text-neutral-400 font-mono">05 SHOTS</span>
+      </div>
+
+      <!-- ROBLOX -->
+      <div class="mb-8">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="text-sm font-semibold text-neutral-900">Roblox Development</h3>
+            <p class="text-[11px] text-neutral-400 mt-1">Game environment & development</p>
+          </div>
+          <span class="text-[10px] font-mono text-neutral-400">02 IMAGES</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <button type="button" onclick="openGallery('https://i.imgur.com/4INKpRK.jpeg')"
+            class="showcase-card text-left bg-white border border-neutral-200 rounded-2xl overflow-hidden group">
+            <div class="aspect-[16/10] overflow-hidden bg-neutral-100">
+              <img src="https://i.imgur.com/4INKpRK.jpeg" alt="Roblox development screenshot 1"
+                loading="lazy" class="showcase-image w-full h-full object-cover">
+            </div>
+            <div class="p-4 flex items-center justify-between">
+              <div>
+                <p class="text-xs font-semibold text-neutral-800">Roblox Project</p>
+                <p class="text-[10px] text-neutral-400 mt-1">Game Development</p>
+              </div>
+              <span class="text-neutral-400 group-hover:text-neutral-900">↗</span>
+            </div>
+          </button>
+
+          <button type="button" onclick="openGallery('https://i.imgur.com/zW0slUm.jpeg')"
+            class="showcase-card text-left bg-white border border-neutral-200 rounded-2xl overflow-hidden group">
+            <div class="aspect-[16/10] overflow-hidden bg-neutral-100">
+              <img src="https://i.imgur.com/zW0slUm.jpeg" alt="Roblox development screenshot 2"
+                loading="lazy" class="showcase-image w-full h-full object-cover">
+            </div>
+            <div class="p-4 flex items-center justify-between">
+              <div>
+                <p class="text-xs font-semibold text-neutral-800">Roblox Project</p>
+                <p class="text-[10px] text-neutral-400 mt-1">Game Development</p>
+              </div>
+              <span class="text-neutral-400 group-hover:text-neutral-900">↗</span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- LUA GTID -->
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="text-sm font-semibold text-neutral-900">Lua / GTID Development</h3>
+            <p class="text-[11px] text-neutral-400 mt-1">Scripting & GrowSoft customization</p>
+          </div>
+          <span class="text-[10px] font-mono text-neutral-400">03 IMAGES</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+          <button type="button" onclick="openGallery('https://i.imgur.com/pIQcDqo.jpeg')"
+            class="showcase-card text-left bg-white border border-neutral-200 rounded-2xl overflow-hidden group">
+            <div class="aspect-[4/3] overflow-hidden bg-neutral-100">
+              <img src="https://i.imgur.com/pIQcDqo.jpeg" alt="Lua GTID screenshot 1"
+                loading="lazy" class="showcase-image w-full h-full object-cover">
+            </div>
+            <div class="p-4 flex items-center justify-between">
+              <div>
+                <p class="text-xs font-semibold text-neutral-800">Lua Script</p>
+                <p class="text-[10px] text-neutral-400 mt-1">GTID Development</p>
+              </div>
+              <span class="text-neutral-400 group-hover:text-neutral-900">↗</span>
+            </div>
+          </button>
+
+          <button type="button" onclick="openGallery('https://i.imgur.com/Bz9TqEi.jpeg')"
+            class="showcase-card text-left bg-white border border-neutral-200 rounded-2xl overflow-hidden group">
+            <div class="aspect-[4/3] overflow-hidden bg-neutral-100">
+              <img src="https://i.imgur.com/Bz9TqEi.jpeg" alt="Lua GTID screenshot 2"
+                loading="lazy" class="showcase-image w-full h-full object-cover">
+            </div>
+            <div class="p-4 flex items-center justify-between">
+              <div>
+                <p class="text-xs font-semibold text-neutral-800">Lua Script</p>
+                <p class="text-[10px] text-neutral-400 mt-1">GTID Development</p>
+              </div>
+              <span class="text-neutral-400 group-hover:text-neutral-900">↗</span>
+            </div>
+          </button>
+
+          <button type="button" onclick="openGallery('https://i.imgur.com/Cch4Fo2.jpeg')"
+            class="showcase-card text-left bg-white border border-neutral-200 rounded-2xl overflow-hidden group">
+            <div class="aspect-[4/3] overflow-hidden bg-neutral-100">
+              <img src="https://i.imgur.com/Cch4Fo2.jpeg" alt="Lua GTID screenshot 3"
+                loading="lazy" class="showcase-image w-full h-full object-cover">
+            </div>
+            <div class="p-4 flex items-center justify-between">
+              <div>
+                <p class="text-xs font-semibold text-neutral-800">Lua Script</p>
+                <p class="text-[10px] text-neutral-400 mt-1">GTID Development</p>
+              </div>
+              <span class="text-neutral-400 group-hover:text-neutral-900">↗</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECT STATISTICS: SIMULATED COUNTERS PRESERVED -->
+    <section id="statistics" class="mb-16 sm:mb-20">
+      <div class="flex items-end justify-between mb-7">
+        <div>
+          <span class="section-label">Project activity</span>
+          <h2 class="font-serif-title text-3xl sm:text-4xl text-neutral-900 mt-2">Live Statistics</h2>
+        </div>
+        <div class="flex items-center gap-2 pb-1">
+          <span class="online-indicator"></span>
+          <span class="text-[10px] text-neutral-400 font-mono">ACTIVE</span>
+        </div>
+      </div>
+
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <!-- Instagram Jeva -->
-        <a href="https://instagram.com/whoknowjeva" target="_blank" class="p-4 bg-white border border-neutral-200 rounded-xl flex items-center justify-between hover:border-neutral-400 transition group">
-          <div>
-            <div class="text-xs text-neutral-400 uppercase tracking-wider font-semibold">Instagram</div>
-            <div class="text-sm font-semibold text-neutral-800 group-hover:text-neutral-900">@whoknowjeva</div>
+        <div class="stat-card bg-white border border-neutral-200 rounded-2xl p-5">
+          <div class="flex items-center gap-2 mb-6">
+            <span class="online-indicator"></span>
+            <span class="text-[10px] font-mono tracking-wider text-neutral-400 uppercase">WhatsApp Bot</span>
           </div>
-          <span class="text-neutral-400 group-hover:text-neutral-900 transition">&rarr;</span>
+          <div id="bot-active-counter" class="font-serif-title text-4xl sm:text-5xl text-neutral-900 tabular-nums">1,248</div>
+          <p class="text-xs text-neutral-500 mt-2">Bot Users</p>
+        </div>
+
+        <div class="stat-card bg-white border border-neutral-200 rounded-2xl p-5">
+          <div class="flex items-center gap-2 mb-6">
+            <span class="online-indicator"></span>
+            <span class="text-[10px] font-mono tracking-wider text-neutral-400 uppercase">Growtopia Server</span>
+          </div>
+          <div id="gtid-online-counter" class="font-serif-title text-4xl sm:text-5xl text-neutral-900 tabular-nums">3,420</div>
+          <p class="text-xs text-neutral-500 mt-2">Online Players</p>
+        </div>
+
+        <div class="stat-card bg-white border border-neutral-200 rounded-2xl p-5">
+          <div class="flex items-center gap-2 mb-6">
+            <span class="online-indicator"></span>
+            <span class="text-[10px] font-mono tracking-wider text-neutral-400 uppercase">Roblox Game</span>
+          </div>
+          <div id="roblox-online-counter" class="font-serif-title text-4xl sm:text-5xl text-neutral-900 tabular-nums">412</div>
+          <p class="text-xs text-neutral-500 mt-2">Playing</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MY JOURNEY -->
+    <section id="journey" class="mb-16 sm:mb-20">
+      <div class="mb-7">
+        <span class="section-label">The path so far</span>
+        <h2 class="font-serif-title text-3xl sm:text-4xl text-neutral-900 mt-2">My Journey</h2>
+        <p class="text-xs sm:text-sm text-neutral-500 mt-3 max-w-lg leading-relaxed">
+          Perjalanan belajar, bereksperimen, dan membangun berbagai hal melalui teknologi.
+        </p>
+      </div>
+
+      <div class="bg-white border border-neutral-200 rounded-2xl p-6 sm:p-8">
+        <div class="relative flex gap-5 pb-8">
+          <div class="timeline-line"></div>
+          <div class="timeline-dot"></div>
+          <div>
+            <span class="text-[10px] font-mono uppercase tracking-wider text-neutral-400">Starting Point</span>
+            <h3 class="text-sm font-semibold text-neutral-900 mt-2">Discovering Technology</h3>
+            <p class="text-xs text-neutral-500 mt-2 leading-[1.9]">
+              Mulai mengenal dunia komputer, jaringan, dan teknologi melalui pembelajaran IT serta eksplorasi mandiri.
+            </p>
+          </div>
+        </div>
+
+        <div class="relative flex gap-5 pb-8">
+          <div class="timeline-line"></div>
+          <div class="timeline-dot"></div>
+          <div>
+            <span class="text-[10px] font-mono uppercase tracking-wider text-neutral-400">Learning & Exploring</span>
+            <h3 class="text-sm font-semibold text-neutral-900 mt-2">Learning to Build</h3>
+            <p class="text-xs text-neutral-500 mt-2 leading-[1.9]">
+              Mulai mengeksplorasi programming, scripting, web development, dan berbagai tools untuk membuat project sendiri.
+            </p>
+          </div>
+        </div>
+
+        <div class="relative flex gap-5 pb-8">
+          <div class="timeline-line"></div>
+          <div class="timeline-dot"></div>
+          <div>
+            <span class="text-[10px] font-mono uppercase tracking-wider text-neutral-400">Building Projects</span>
+            <h3 class="text-sm font-semibold text-neutral-900 mt-2">Creating Real Projects</h3>
+            <p class="text-xs text-neutral-500 mt-2 leading-[1.9]">
+              Mengembangkan Jeva Bot, mengerjakan project Roblox, membangun sistem berbasis Lua, serta mengelola project GrowSoft.
+            </p>
+          </div>
+        </div>
+
+        <div class="relative flex gap-5">
+          <div class="timeline-dot" style="border-color:#22c55e"></div>
+          <div>
+            <span class="text-[10px] font-mono uppercase tracking-wider text-emerald-600">Current Focus</span>
+            <h3 class="text-sm font-semibold text-neutral-900 mt-2">Independent Developer</h3>
+            <p class="text-xs text-neutral-500 mt-2 leading-[1.9]">
+              Terus mengembangkan project secara mandiri, memperdalam automation dan backend development, serta membangun pengalaman melalui praktik langsung.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS & TOOLS -->
+    <section id="skills" class="mb-16 sm:mb-20">
+      <div class="mb-7">
+        <span class="section-label">My technical stack</span>
+        <h2 class="font-serif-title text-3xl sm:text-4xl text-neutral-900 mt-2">Skills & Tools</h2>
+      </div>
+
+      <div class="bg-white border border-neutral-200 rounded-2xl p-6 sm:p-8 space-y-7">
+        <div>
+          <h3 class="text-[10px] font-mono uppercase tracking-[.15em] text-neutral-400 font-semibold mb-4">Languages & Development</h3>
+          <div class="flex flex-wrap gap-2 text-xs font-medium text-neutral-700">
+            <span class="tech-tag px-3 py-2 bg-neutral-100 border border-neutral-200 rounded-lg">🟨 JavaScript</span>
+            <span class="tech-tag px-3 py-2 bg-neutral-100 border border-neutral-200 rounded-lg">🟢 Node.js</span>
+            <span class="tech-tag px-3 py-2 bg-neutral-100 border border-neutral-200 rounded-lg">🌙 Lua</span>
+            <span class="tech-tag px-3 py-2 bg-neutral-100 border border-neutral-200 rounded-lg">🌐 HTML5</span>
+            <span class="tech-tag px-3 py-2 bg-neutral-100 border border-neutral-200 rounded-lg">🎨 CSS3</span>
+          </div>
+        </div>
+
+        <div class="border-t border-neutral-100"></div>
+
+        <div>
+          <h3 class="text-[10px] font-mono uppercase tracking-[.15em] text-neutral-400 font-semibold mb-4">Frameworks & Automation</h3>
+          <div class="flex flex-wrap gap-2 text-xs font-medium text-neutral-700">
+            <span class="tech-tag px-3 py-2 bg-neutral-100 border border-neutral-200 rounded-lg">Baileys</span>
+            <span class="tech-tag px-3 py-2 bg-neutral-100 border border-neutral-200 rounded-lg">Express.js</span>
+            <span class="tech-tag px-3 py-2 bg-neutral-100 border border-neutral-200 rounded-lg">Tailwind CSS</span>
+            <span class="tech-tag px-3 py-2 bg-neutral-100 border border-neutral-200 rounded-lg">GrowSoft</span>
+          </div>
+        </div>
+
+        <div class="border-t border-neutral-100"></div>
+
+        <div>
+          <h3 class="text-[10px] font-mono uppercase tracking-[.15em] text-neutral-400 font-semibold mb-4">Developer Tools</h3>
+          <div class="flex flex-wrap gap-2 text-xs font-medium text-neutral-700">
+            <span class="tech-tag px-3 py-2 bg-neutral-100 border border-neutral-200 rounded-lg">Git</span>
+            <span class="tech-tag px-3 py-2 bg-neutral-100 border border-neutral-200 rounded-lg">GitHub</span>
+            <span class="tech-tag px-3 py-2 bg-neutral-100 border border-neutral-200 rounded-lg">VS Code</span>
+            <span class="tech-tag px-3 py-2 bg-neutral-100 border border-neutral-200 rounded-lg">Vercel</span>
+            <span class="tech-tag px-3 py-2 bg-neutral-100 border border-neutral-200 rounded-lg">NPM</span>
+            <span class="tech-tag px-3 py-2 bg-neutral-100 border border-neutral-200 rounded-lg">Roblox Studio</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AVAILABILITY -->
+    <section id="availability" class="mb-16 sm:mb-20">
+      <div class="bg-white border border-neutral-200 rounded-2xl p-6 sm:p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+        <div>
+          <div class="flex items-center gap-2 mb-3">
+            <span class="online-indicator"></span>
+            <span class="text-[10px] font-mono uppercase tracking-wider text-emerald-700">Open to Conversations</span>
+          </div>
+          <h2 class="font-serif-title text-2xl sm:text-3xl text-neutral-900">Have an idea in mind?</h2>
+          <p class="text-xs sm:text-sm text-neutral-500 mt-2 leading-relaxed max-w-md">
+            Terbuka untuk berdiskusi seputar project, ide kreatif, teknologi, maupun kemungkinan kolaborasi.
+          </p>
+        </div>
+        <a href="#contact"
+          class="px-4 py-2.5 bg-neutral-900 text-white rounded-lg text-xs font-semibold hover:bg-neutral-700 transition whitespace-nowrap">
+          Let's Talk ↗
+        </a>
+      </div>
+    </section>
+
+    <!-- GUESTBOOK -->
+    <section id="guestbook" class="mb-16 sm:mb-20">
+      <div class="mb-7">
+        <span class="section-label">Leave a little note</span>
+        <h2 class="font-serif-title text-3xl sm:text-4xl text-neutral-900 mt-2">Guestbook</h2>
+        <p class="text-xs sm:text-sm text-neutral-500 mt-3 leading-relaxed max-w-lg">
+          Pernah mampir ke website ini? Tinggalkan pesan singkat atau salam untuk Jeva.
+        </p>
+      </div>
+
+      <div class="bg-white border border-neutral-200 rounded-2xl p-6 sm:p-7">
+        <form id="guestbook-form" class="space-y-4">
+          <div>
+            <label for="guest-name" class="block text-[10px] font-semibold text-neutral-500 uppercase tracking-wider mb-2">Your name</label>
+            <input id="guest-name" type="text" maxlength="35" required placeholder="Masukkan nama..."
+              class="w-full px-4 py-3 text-xs bg-[#faf9f6] border border-neutral-200 rounded-xl text-neutral-800 placeholder:text-neutral-400 focus:border-neutral-400 outline-none">
+          </div>
+
+          <div>
+            <label for="guest-message" class="block text-[10px] font-semibold text-neutral-500 uppercase tracking-wider mb-2">Your message</label>
+            <textarea id="guest-message" rows="3" maxlength="240" required placeholder="Tulis pesan untuk Jeva..."
+              class="w-full px-4 py-3 text-xs bg-[#faf9f6] border border-neutral-200 rounded-xl text-neutral-800 placeholder:text-neutral-400 focus:border-neutral-400 outline-none resize-none"></textarea>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p class="text-[10px] text-neutral-400">Maksimal 240 karakter.</p>
+            <button type="submit"
+              class="px-5 py-2.5 bg-neutral-900 text-white rounded-lg text-xs font-semibold hover:bg-neutral-700 transition">
+              Send Message ↗
+            </button>
+          </div>
+        </form>
+
+        <div class="border-t border-neutral-100 my-6"></div>
+
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-xs font-semibold text-neutral-800">Recent Messages</h3>
+          <span id="guestbook-count" class="text-[10px] text-neutral-400 font-mono">0 MESSAGES</span>
+        </div>
+
+        <div id="guestbook-list" class="space-y-0">
+          <div id="guestbook-empty" class="py-7 text-center">
+            <p class="text-xs text-neutral-400">Belum ada pesan. Jadilah yang pertama!</p>
+          </div>
+        </div>
+
+        <p class="text-[10px] text-neutral-400 mt-5 leading-relaxed">
+          Catatan: versi ini menyimpan pesan secara lokal di browser perangkat yang digunakan. Pesan belum tersinkronisasi antar-pengunjung.
+        </p>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="mb-7">
+        <span class="section-label">Let's get in touch</span>
+        <h2 class="font-serif-title text-3xl sm:text-4xl text-neutral-900 mt-2">Connect with me.</h2>
+        <p class="text-neutral-500 text-xs sm:text-sm mt-3 leading-relaxed max-w-md">
+          Punya pertanyaan, ide, atau ingin berdiskusi seputar project? Jangan ragu untuk menghubungi saya.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <a href="https://instagram.com/whoknowjeva" target="_blank" rel="noopener noreferrer"
+          class="social-card p-4 bg-white border border-neutral-200 rounded-xl flex items-center justify-between group">
+          <div>
+            <div class="section-label mb-1">Instagram</div>
+            <div class="text-sm font-semibold text-neutral-800">@whoknowjeva</div>
+          </div>
+          <span class="text-neutral-400 group-hover:text-neutral-900 transition">↗</span>
         </a>
 
-        <!-- Discord Copy -->
-        <button onclick="copyDiscord()" class="p-4 bg-white border border-neutral-200 rounded-xl flex items-center justify-between hover:border-neutral-400 transition text-left group">
+        <button type="button" onclick="copyDiscord()"
+          class="social-card p-4 bg-white border border-neutral-200 rounded-xl flex items-center justify-between text-left group">
           <div>
-            <div class="text-xs text-neutral-400 uppercase tracking-wider font-semibold">Discord</div>
-            <div class="text-sm font-semibold text-neutral-800 font-mono group-hover:text-neutral-900">.jeevaa</div>
+            <div class="section-label mb-1">Discord</div>
+            <div class="text-sm font-semibold text-neutral-800 font-mono">.jeevaa</div>
           </div>
-          <span class="text-xs bg-neutral-100 group-hover:bg-neutral-200 text-neutral-600 px-2 py-1 rounded font-mono transition">Copy</span>
+          <span class="text-[10px] bg-neutral-100 group-hover:bg-neutral-200 text-neutral-600 px-2.5 py-1 rounded-md font-mono transition">Copy</span>
         </button>
 
-        <!-- Instagram Meyza -->
-        <a href="https://instagram.com/qa.ameyza" target="_blank" class="p-4 bg-white border border-neutral-200 rounded-xl flex items-center justify-between hover:border-neutral-400 transition group">
+        <a href="https://chat.whatsapp.com/BzdhA0hYT6y77vpKGwSYL1?s=cl&p=i&iam=2" target="_blank" rel="noopener noreferrer"
+          class="social-card p-4 bg-white border border-neutral-200 rounded-xl flex items-center justify-between group">
           <div>
-            <div class="text-xs text-neutral-400 uppercase tracking-wider font-semibold">Personal Life</div>
-            <div class="text-sm font-semibold text-neutral-800 group-hover:text-neutral-900">@qa.ameyza</div>
+            <div class="section-label mb-1">WhatsApp</div>
+            <div class="text-sm font-semibold text-neutral-800">Community</div>
           </div>
-          <span class="text-neutral-400 group-hover:text-neutral-900 transition">&rarr;</span>
+          <span class="text-neutral-400 group-hover:text-neutral-900 transition">↗</span>
         </a>
       </div>
     </section>
@@ -311,50 +831,260 @@
   </main>
 
   <!-- FOOTER -->
-  <footer class="w-full border-t border-neutral-200 py-6 text-center text-xs text-neutral-500">
-    &copy; 2026 Jeva. All rights reserved.
+  <footer class="border-t border-neutral-200 mt-auto">
+    <div class="max-w-4xl mx-auto px-6 py-7 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <a href="#home" class="font-serif-title text-xl text-neutral-900">
+        Jeva<span class="text-neutral-400">.</span>
+      </a>
+
+      <p class="text-[11px] text-neutral-400 text-center">
+        © <span id="current-year"></span> Jeva. Built with curiosity and code.
+      </p>
+
+      <a href="#home" class="text-[11px] font-medium text-neutral-500 hover:text-neutral-900 transition">
+        Back to top ↑
+      </a>
+    </div>
   </footer>
 
+  <!-- JAVASCRIPT -->
   <script>
-    function copyDiscord() {
-      navigator.clipboard.writeText('.jeevaa');
+    // TOAST NOTIFICATION
+    let toastTimeout;
+
+    function showToast(message) {
       const toast = document.getElementById('toast');
-      toast.classList.remove('opacity-0', 'pointer-events-none');
-      toast.classList.add('opacity-100');
-      setTimeout(() => {
-        toast.classList.remove('opacity-100');
-        toast.classList.add('opacity-0', 'pointer-events-none');
+      const toastMessage = document.getElementById('toast-message');
+
+      toastMessage.textContent = message;
+      toast.classList.add('show');
+
+      clearTimeout(toastTimeout);
+
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('show');
       }, 2500);
     }
 
-    // Dynamic Online Player Counter & Bot Active User Simulation
-    function updateCounters() {
-      const gtidElem = document.getElementById('gtid-online-counter');
-      const robloxElem = document.getElementById('roblox-online-counter');
-      const botElem = document.getElementById('bot-active-counter');
+    // COPY DISCORD USERNAME
+    async function copyDiscord() {
+      const username = '.jeevaa';
 
-      if (gtidElem) {
-        // Random count between 1,000 and 5,000
-        const randomPlayers = Math.floor(Math.random() * (5000 - 1000 + 1)) + 1000;
-        gtidElem.innerText = randomPlayers.toLocaleString();
-      }
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(username);
+        } else {
+          const textarea = document.createElement('textarea');
+          textarea.value = username;
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
 
-      if (robloxElem) {
-        // Random count between 1 and 1,000
-        const randomRoblox = Math.floor(Math.random() * (1000 - 1 + 1)) + 1;
-        robloxElem.innerText = randomRoblox.toLocaleString();
-      }
+          const success = document.execCommand('copy');
+          textarea.remove();
 
-      if (botElem) {
-        // Random active bot users around 1,200 - 2,500
-        const randomUsers = Math.floor(Math.random() * (2500 - 1200 + 1)) + 1200;
-        botElem.innerText = randomUsers.toLocaleString();
+          if (!success) throw new Error('Clipboard unavailable');
+        }
+
+        showToast('Discord username berhasil disalin!');
+      } catch (error) {
+        showToast('Gagal menyalin. Username: .jeevaa');
       }
     }
 
-    // Initial load and periodic update every 4 seconds
-    updateCounters();
-    setInterval(updateCounters, 4000);
+    // PROJECT IMAGE VIEWER
+    function openGallery(imageUrl) {
+      const modal = document.getElementById('gallery-modal');
+      const image = document.getElementById('gallery-modal-image');
+
+      image.src = imageUrl;
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeGallery() {
+      const modal = document.getElementById('gallery-modal');
+      const image = document.getElementById('gallery-modal-image');
+
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+      image.src = '';
+    }
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeGallery();
+    });
+
+    // SIMULATED PROJECT STATISTICS
+    // Angka dibuat acak untuk tampilan visual, bukan data real-time.
+    const counters = [
+      {
+        id: 'bot-active-counter',
+        min: 1200,
+        max: 2500,
+        current: 1248
+      },
+      {
+        id: 'gtid-online-counter',
+        min: 1000,
+        max: 5000,
+        current: 3420
+      },
+      {
+        id: 'roblox-online-counter',
+        min: 1,
+        max: 1000,
+        current: 412
+      }
+    ];
+
+    function animateCounter(element, start, end) {
+      const duration = 1000;
+      const startTime = performance.now();
+
+      function update(time) {
+        const progress = Math.min((time - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const value = Math.round(start + (end - start) * eased);
+
+        element.textContent = value.toLocaleString('en-US');
+
+        if (progress < 1) {
+          requestAnimationFrame(update);
+        }
+      }
+
+      requestAnimationFrame(update);
+    }
+
+    function updateProjectStatistics() {
+      counters.forEach(counter => {
+        const element = document.getElementById(counter.id);
+        if (!element) return;
+
+        const nextValue = Math.floor(
+          Math.random() * (counter.max - counter.min + 1)
+        ) + counter.min;
+
+        animateCounter(element, counter.current, nextValue);
+        counter.current = nextValue;
+      });
+    }
+
+    // Initial statistics and refresh every 4 seconds
+    updateProjectStatistics();
+    setInterval(updateProjectStatistics, 4000);
+
+    // GUESTBOOK: LOCAL BROWSER STORAGE
+    const GUESTBOOK_KEY = 'jeva_portfolio_guestbook_v1';
+
+    function getGuestbookEntries() {
+      try {
+        const entries = JSON.parse(localStorage.getItem(GUESTBOOK_KEY));
+        return Array.isArray(entries) ? entries : [];
+      } catch (error) {
+        return [];
+      }
+    }
+
+    function renderGuestbook() {
+      const list = document.getElementById('guestbook-list');
+      const count = document.getElementById('guestbook-count');
+      const entries = getGuestbookEntries();
+
+      list.innerHTML = '';
+
+      count.textContent = `${entries.length} MESSAGES`;
+
+      if (entries.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'py-7 text-center';
+
+        const message = document.createElement('p');
+        message.className = 'text-xs text-neutral-400';
+        message.textContent = 'Belum ada pesan. Jadilah yang pertama!';
+
+        empty.appendChild(message);
+        list.appendChild(empty);
+        return;
+      }
+
+      entries.forEach(entry => {
+        const item = document.createElement('div');
+        item.className = 'guestbook-entry py-4';
+
+        const header = document.createElement('div');
+        header.className = 'flex items-center justify-between gap-3 mb-2';
+
+        const name = document.createElement('p');
+        name.className = 'text-xs font-semibold text-neutral-800';
+        name.textContent = entry.name;
+
+        const date = document.createElement('span');
+        date.className = 'text-[10px] text-neutral-400';
+        date.textContent = entry.date;
+
+        const message = document.createElement('p');
+        message.className = 'text-xs text-neutral-500 leading-relaxed break-words';
+        message.textContent = entry.message;
+
+        header.appendChild(name);
+        header.appendChild(date);
+        item.appendChild(header);
+        item.appendChild(message);
+        list.appendChild(item);
+      });
+    }
+
+    document.getElementById('guestbook-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      const nameInput = document.getElementById('guest-name');
+      const messageInput = document.getElementById('guest-message');
+
+      const name = nameInput.value.trim();
+      const message = messageInput.value.trim();
+
+      if (!name || !message) {
+        showToast('Nama dan pesan wajib diisi.');
+        return;
+      }
+
+      if (name.length > 35 || message.length > 240) {
+        showToast('Pesan melebihi batas karakter.');
+        return;
+      }
+
+      const entries = getGuestbookEntries();
+
+      entries.unshift({
+        name,
+        message,
+        date: new Date().toLocaleDateString('id-ID', {
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric'
+        })
+      });
+
+      try {
+        localStorage.setItem(GUESTBOOK_KEY, JSON.stringify(entries.slice(0, 30)));
+        nameInput.value = '';
+        messageInput.value = '';
+        renderGuestbook();
+        showToast('Pesan berhasil ditambahkan!');
+      } catch (error) {
+        showToast('Tidak dapat menyimpan pesan di browser ini.');
+      }
+    });
+
+    renderGuestbook();
+
+    // AUTOMATIC FOOTER YEAR
+    document.getElementById('current-year').textContent =
+      new Date().getFullYear();
   </script>
+
 </body>
 </html>
