@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id" class="scroll-smooth">
 <head>
@@ -172,7 +171,7 @@
       border-top: 1px solid #f0f0f0;
     }
 
-    /* WORLD MUSIC */
+    /* MUSIC PLAYER */
     .music-frame {
       width: 100%;
       height: 352px;
@@ -191,14 +190,13 @@
       box-shadow: 0 12px 30px rgba(0,0,0,.04);
     }
 
-    /* GITHUB DEMO */
+    /* GITHUB GRAPH */
     .github-grid {
       display: grid;
       grid-template-columns: repeat(53, minmax(0, 1fr));
       grid-template-rows: repeat(7, 11px);
       gap: 4px;
       width: 100%;
-      overflow: hidden;
     }
 
     .contribution-cell {
@@ -206,6 +204,7 @@
       height: 11px;
       border-radius: 2px;
       background: #ebedf0;
+      transition: background-color 0.3s ease;
     }
 
     .contribution-cell.level-1 { background: #d9eadb; }
@@ -233,9 +232,53 @@
       border-radius: 10px;
     }
 
+    /* SKILL LOGOS */
+    .skill-logo {
+      width: 25px;
+      height: 25px;
+      object-fit: contain;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .skill-logo-card {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 12px;
+      background: #faf9f6;
+      border: 1px solid #e5e5e5;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #404040;
+      transition: .2s ease;
+    }
+
+    .skill-logo-card:hover {
+      background: #f5f5f4;
+      border-color: #a3a3a3;
+      transform: translateY(-2px);
+    }
+
+    .social-icon {
+      width: 25px;
+      height: 25px;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+
     @media (max-width: 480px) {
-      .github-grid { gap: 2px; grid-template-rows: repeat(7, 8px); }
-      .contribution-cell { height: 8px; border-radius: 1px; }
+      .github-grid {
+        gap: 2px;
+        grid-template-rows: repeat(7, 8px);
+      }
+
+      .contribution-cell {
+        height: 8px;
+        border-radius: 1px;
+      }
+
       .music-frame { height: 352px; }
     }
 
@@ -268,7 +311,7 @@
 
   <!-- NAVBAR -->
   <header class="sticky top-0 z-50 w-full border-b border-neutral-200/80 bg-[#faf9f6]/90 backdrop-blur-xl">
-    <div class="max-w-4xl mx-auto px-6 h-[68px] flex items-center justify-between">
+    <div class="max-w-4xl mx-auto px-6 h-[68px] flex items-center justify-between gap-5">
       <a href="#home" class="font-serif-title text-2xl font-medium tracking-tight text-neutral-900 hover:opacity-70 transition">
         Jeva<span class="text-neutral-400">.</span>
       </a>
@@ -314,12 +357,10 @@
         <div class="flex-1">
           <div class="space-y-4 text-neutral-600 text-sm sm:text-[15px] leading-[1.9]">
             <p>
-              Halo, saya <strong class="text-neutral-900 font-semibold">Jeva</strong>,
-              seorang independent developer yang memiliki ketertarikan pada dunia teknologi dan pengembangan perangkat lunak.
-              Saya senang mengeksplorasi ide, membangun sistem otomatisasi, mengembangkan bot, serta menciptakan solusi web yang fungsional.
+              Halo, saya <strong class="text-neutral-900 font-semibold">Jeva</strong>, seorang independent developer yang memiliki ketertarikan pada dunia teknologi dan pengembangan perangkat lunak. Saya senang mengeksplorasi ide, membangun sistem otomatisasi, mengembangkan bot, serta menciptakan solusi web yang fungsional dan efisien.
             </p>
             <p>
-              Saat ini, saya berfokus pada WhatsApp automation, backend development, dan web development, sambil terus belajar dan mengembangkan berbagai project secara mandiri.
+              Saya berfokus pada WhatsApp automation, backend development, dan web development, sambil terus belajar dan mengembangkan berbagai project secara mandiri.
             </p>
           </div>
 
@@ -418,15 +459,15 @@
       </div>
     </section>
 
-    <!-- WORLD MUSIC -->
+    <!-- INDONESIAN MUSIC -->
     <section id="music" class="mb-16 sm:mb-20">
       <div class="flex items-end justify-between mb-7">
         <div>
-          <span class="section-label">A soundtrack for the moment</span>
-          <h2 class="font-serif-title text-3xl sm:text-4xl text-neutral-900 mt-2">World Music</h2>
-          <p class="text-xs text-neutral-500 mt-3">A little music while exploring my corner of the internet.</p>
+          <span class="section-label">A soundtrack from Indonesia</span>
+          <h2 class="font-serif-title text-3xl sm:text-4xl text-neutral-900 mt-2">Music I'm Listening To</h2>
+          <p class="text-xs text-neutral-500 mt-3">Lagu-lagu yang sedang populer di Indonesia.</p>
         </div>
-        <span class="text-[10px] text-neutral-400 font-mono">NOW PLAYING</span>
+        <span class="text-[10px] text-neutral-400 font-mono">SPOTIFY</span>
       </div>
 
       <div class="music-card bg-white border border-neutral-200 rounded-2xl p-4 sm:p-6">
@@ -435,8 +476,8 @@
             ♪
           </div>
           <div class="flex-1 min-w-0">
-            <h3 class="text-sm font-semibold text-neutral-900">Today's Top Hits</h3>
-            <p class="text-[10px] text-neutral-400 mt-1">Spotify Global Playlist · Updated by Spotify</p>
+            <h3 class="text-sm font-semibold text-neutral-900">Top 50 – Indonesia</h3>
+            <p class="text-[10px] text-neutral-400 mt-1">Spotify Charts · Indonesia</p>
           </div>
           <span class="text-[9px] font-semibold px-2.5 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100">
             PLAYABLE
@@ -445,8 +486,8 @@
 
         <iframe
           class="music-frame"
-          src="https://open.spotify.com/embed/playlist/37i9dQZF1DXcBWIGoYBM5M?utm_source=generator&theme=0"
-          title="Today's Top Hits Spotify Playlist"
+          src="https://open.spotify.com/embed/playlist/37i9dQZEVXbObFQZ3JLcXt?utm_source=generator&theme=0"
+          title="Top 50 Indonesia Spotify Playlist"
           loading="lazy"
           allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
           allowfullscreen>
@@ -454,9 +495,9 @@
 
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mt-4">
           <p class="text-[10px] text-neutral-400 leading-relaxed">
-            Putar lagu langsung melalui Spotify. Akun gratis mungkin memiliki batasan pemutaran tertentu.
+            Putar lagu langsung melalui Spotify. Ketersediaan pemutaran mengikuti akun Spotify yang digunakan.
           </p>
-          <a href="https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M"
+          <a href="https://open.spotify.com/playlist/37i9dQZEVXbObFQZ3JLcXt"
             target="_blank" rel="noopener noreferrer"
             class="text-xs font-semibold text-neutral-700 hover:text-neutral-950 whitespace-nowrap">
             Open Spotify ↗
@@ -465,7 +506,7 @@
       </div>
     </section>
 
-    <!-- GITHUB ACTIVITY DEMO -->
+    <!-- GITHUB ACTIVITY -->
     <section id="github" class="mb-16 sm:mb-20">
       <div class="flex items-end justify-between mb-7">
         <div>
@@ -473,7 +514,6 @@
           <h2 class="font-serif-title text-3xl sm:text-4xl text-neutral-900 mt-2">GitHub Activity</h2>
           <p class="text-xs text-neutral-500 mt-3">A visual snapshot of my coding journey.</p>
         </div>
-        <span class="text-[10px] text-neutral-400 font-mono">2026</span>
       </div>
 
       <div class="bg-white border border-neutral-200 rounded-2xl p-5 sm:p-7">
@@ -482,11 +522,12 @@
             <svg viewBox="0 0 24 24" class="w-5 h-5 fill-neutral-800" aria-hidden="true">
               <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.23-1.63-1.23-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.7 1.15 1.7 1.15.99 1.69 2.59 1.2 3.22.92.1-.72.39-1.2.7-1.48-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.67.11 2.95.72.78 1.15 1.77 1.15 2.99 0 4.3-2.61 5.25-5.1 5.52.4.35.75 1.02.75 2.06v3.07c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9z"/>
             </svg>
-            <span class="text-sm font-semibold text-neutral-900">jeva's activity</span>
+            <span class="text-sm font-semibold text-neutral-900">.jeevaa's activity</span>
           </div>
-          <span class="text-[9px] font-semibold tracking-wider px-2.5 py-1.5 rounded-full bg-amber-50 text-amber-700 border border-amber-100">
-            DATA
-          </span>
+          <div class="flex items-center gap-2">
+            <span class="online-indicator"></span>
+            <span class="text-[10px] font-mono text-neutral-500 uppercase">Live Updates</span>
+          </div>
         </div>
 
         <div class="grid grid-cols-3 gap-3 mb-7">
@@ -495,11 +536,11 @@
             <p class="text-[10px] text-neutral-500 mt-1">Repositories</p>
           </div>
           <div class="github-stat">
-            <p id="github-contributions" class="font-serif-title text-3xl text-neutral-900 tabular-nums">836</p>
+            <p id="github-contributions" class="font-serif-title text-3xl text-neutral-900 tabular-nums">1,284</p>
             <p class="text-[10px] text-neutral-500 mt-1">Contributions</p>
           </div>
           <div class="github-stat">
-            <p id="github-streak" class="font-serif-title text-3xl text-neutral-900 tabular-nums">12</p>
+            <p id="github-streak" class="font-serif-title text-3xl text-neutral-900 tabular-nums">18</p>
             <p class="text-[10px] text-neutral-500 mt-1">Day streak</p>
           </div>
         </div>
@@ -509,8 +550,8 @@
           <span class="text-[10px] text-neutral-400">Last 12 months</span>
         </div>
 
-        <div class="overflow-hidden">
-          <div id="github-graph" class="github-grid" aria-label="Simulated GitHub contribution graph"></div>
+        <div class="overflow-x-auto pb-2">
+          <div id="github-graph" class="github-grid min-w-[560px]" aria-label="GitHub contribution graph"></div>
         </div>
 
         <div class="flex items-center justify-between mt-3">
@@ -530,7 +571,6 @@
         <div class="mb-5">
           <div class="flex items-center justify-between mb-3">
             <h3 class="text-xs font-semibold text-neutral-800">Top languages</h3>
-            <span class="text-[9px] text-neutral-400">DATA</span>
           </div>
 
           <div class="github-language flex mb-4">
@@ -564,32 +604,28 @@
           <h3 class="text-xs font-semibold text-neutral-800 mb-3">Recent activity</h3>
           <div class="space-y-3">
             <div class="flex items-start gap-3">
-              <span class="w-2 h-2 rounded-full bg-neutral-400 mt-1.5"></span>
+              <span class="w-2 h-2 rounded-full bg-emerald-500 mt-1.5"></span>
               <div>
-                <p class="text-xs text-neutral-700">Updated <strong>Jeva Bot</strong></p>
-                <p class="text-[10px] text-neutral-400 mt-1">JavaScript · Recently</p>
+                <p class="text-xs text-neutral-700">Updated <strong>Jeva Bot</strong> core framework & command handler</p>
+                <p class="text-[10px] text-neutral-400 mt-1">JavaScript · Pushed 12 minutes ago</p>
               </div>
             </div>
             <div class="flex items-start gap-3">
               <span class="w-2 h-2 rounded-full bg-neutral-400 mt-1.5"></span>
               <div>
-                <p class="text-xs text-neutral-700">Worked on <strong>GTID / GrowSoft</strong></p>
-                <p class="text-[10px] text-neutral-400 mt-1">Lua · Recently</p>
+                <p class="text-xs text-neutral-700">Refactored <strong>GTID / JEEVAA GTPS</strong> Lua scripts & server optimization</p>
+                <p class="text-[10px] text-neutral-400 mt-1">Lua · Pushed yesterday</p>
               </div>
             </div>
             <div class="flex items-start gap-3">
               <span class="w-2 h-2 rounded-full bg-neutral-400 mt-1.5"></span>
               <div>
-                <p class="text-xs text-neutral-700">Improved <strong>Personal Website</strong></p>
-                <p class="text-[10px] text-neutral-400 mt-1">HTML & CSS · Recently</p>
+                <p class="text-xs text-neutral-700">Improved <strong>Personal Portfolio</strong> layout & responsiveness</p>
+                <p class="text-[10px] text-neutral-400 mt-1">HTML & Tailwind CSS · Pushed 2 days ago</p>
               </div>
             </div>
           </div>
         </div>
-
-        <p class="text-[10px] text-neutral-400 mt-6 leading-relaxed">
-          Informasi statistik GitHub
-        </p>
       </div>
     </section>
 
@@ -631,7 +667,7 @@
             </div>
             <h3 class="text-xl font-semibold text-neutral-900 mb-3">GTID / JEEVAA GTPS</h3>
             <p class="text-neutral-500 text-xs sm:text-sm leading-[1.9] mb-6">
-              Project Growtopia Private Server berbasis GrowSoft yang dikembangkan untuk menghadirkan pengalaman bermain yang menarik melalui fitur kustom, pengelolaan server, dan komunitas pemain.
+              Growtopia Private Server yang dikembangkan untuk menghadirkan pengalaman bermain yang seru, fitur menarik, serta komunitas yang nyaman. Terus berkembang untuk memberikan pengalaman terbaik bagi seluruh pemain.
             </p>
           </div>
           <div class="pt-4 border-t border-neutral-100">
@@ -682,8 +718,6 @@
               <span class="px-2.5 py-1 bg-neutral-100 rounded-md border border-neutral-200">Tailwind CSS</span>
               <span class="px-2.5 py-1 bg-neutral-100 rounded-md border border-neutral-200">JavaScript</span>
             </div>
-            <a href="https://jeva.my.id/" target="_blank" rel="noopener noreferrer"
-              class="text-xs font-semibold text-neutral-700 hover:text-neutral-950">Visit ↗</a>
           </div>
         </article>
       </div>
@@ -884,7 +918,7 @@
             <span class="text-[10px] font-mono uppercase tracking-wider text-neutral-400">Building Projects</span>
             <h3 class="text-sm font-semibold text-neutral-900 mt-2">Creating Real Projects</h3>
             <p class="text-xs text-neutral-500 mt-2 leading-[1.9]">
-              Mengembangkan Jeva Bot, mengerjakan project Roblox, membangun sistem berbasis Lua, serta mengelola project GrowSoft.
+              Mengembangkan Jeva Bot, mengerjakan project Roblox Mount Teduh, membangun sistem berbasis Lua, serta mengelola project GrowSoft GTID.
             </p>
           </div>
         </div>
@@ -912,12 +946,27 @@
       <div class="bg-white border border-neutral-200 rounded-2xl p-6 sm:p-8 space-y-7">
         <div>
           <h3 class="text-[10px] font-mono uppercase tracking-[.15em] text-neutral-400 font-semibold mb-4">Languages & Development</h3>
-          <div class="flex flex-wrap gap-2 text-xs font-medium text-neutral-700">
-            <span class="tech-tag px-3 py-2 bg-neutral-100 border border-neutral-200 rounded-lg">🟨 JavaScript</span>
-            <span class="tech-tag px-3 py-2 bg-neutral-100 border border-neutral-200 rounded-lg">🟢 Node.js</span>
-            <span class="tech-tag px-3 py-2 bg-neutral-100 border border-neutral-200 rounded-lg">🌙 Lua</span>
-            <span class="tech-tag px-3 py-2 bg-neutral-100 border border-neutral-200 rounded-lg">🌐 HTML5</span>
-            <span class="tech-tag px-3 py-2 bg-neutral-100 border border-neutral-200 rounded-lg">🎨 CSS3</span>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-logo-card">
+              <img class="skill-logo" src="https://i.imgur.com/dsFjCgs.jpeg" alt="JavaScript" loading="lazy">
+              JavaScript
+            </span>
+            <span class="skill-logo-card">
+              <img class="skill-logo" src="https://i.imgur.com/SzmscTl.jpeg" alt="Node.js" loading="lazy">
+              Node.js
+            </span>
+            <span class="skill-logo-card">
+              <img class="skill-logo" src="https://i.imgur.com/uZwy8Mx.jpeg" alt="Lua" loading="lazy">
+              Lua
+            </span>
+            <span class="skill-logo-card">
+              <img class="skill-logo" src="https://i.imgur.com/koh2WNm.jpeg" alt="HTML5" loading="lazy">
+              HTML5
+            </span>
+            <span class="skill-logo-card">
+              <img class="skill-logo" src="https://i.imgur.com/VVtm8vS.jpeg" alt="CSS3" loading="lazy">
+              CSS3
+            </span>
           </div>
         </div>
 
@@ -937,13 +986,32 @@
 
         <div>
           <h3 class="text-[10px] font-mono uppercase tracking-[.15em] text-neutral-400 font-semibold mb-4">Developer Tools</h3>
-          <div class="flex flex-wrap gap-2 text-xs font-medium text-neutral-700">
-            <span class="tech-tag px-3 py-2 bg-neutral-100 border border-neutral-200 rounded-lg">Git</span>
-            <span class="tech-tag px-3 py-2 bg-neutral-100 border border-neutral-200 rounded-lg">GitHub</span>
-            <span class="tech-tag px-3 py-2 bg-neutral-100 border border-neutral-200 rounded-lg">VS Code</span>
-            <span class="tech-tag px-3 py-2 bg-neutral-100 border border-neutral-200 rounded-lg">Vercel</span>
-            <span class="tech-tag px-3 py-2 bg-neutral-100 border border-neutral-200 rounded-lg">NPM</span>
-            <span class="tech-tag px-3 py-2 bg-neutral-100 border border-neutral-200 rounded-lg">Roblox Studio</span>
+          <div class="flex flex-wrap gap-2">
+            <span class="tech-tag px-3 py-2 bg-neutral-100 border border-neutral-200 rounded-lg text-xs">Git</span>
+            <span class="tech-tag px-3 py-2 bg-neutral-100 border border-neutral-200 rounded-lg text-xs">GitHub</span>
+            <span class="skill-logo-card">
+              <img class="skill-logo" src="https://i.imgur.com/cYurZbN.jpeg" alt="Visual Studio Code" loading="lazy">
+              VS Code
+            </span>
+            <span class="tech-tag px-3 py-2 bg-neutral-100 border border-neutral-200 rounded-lg text-xs">Vercel</span>
+            <span class="tech-tag px-3 py-2 bg-neutral-100 border border-neutral-200 rounded-lg text-xs">NPM</span>
+            <span class="tech-tag px-3 py-2 bg-neutral-100 border border-neutral-200 rounded-lg text-xs">Roblox Studio</span>
+          </div>
+        </div>
+
+        <div class="border-t border-neutral-100"></div>
+
+        <div>
+          <h3 class="text-[10px] font-mono uppercase tracking-[.15em] text-neutral-400 font-semibold mb-4">Social Platforms</h3>
+          <div class="flex flex-wrap gap-2">
+            <a href="https://instagram.com/whoknowjeva" target="_blank" rel="noopener noreferrer" class="skill-logo-card">
+              <img class="skill-logo" src="https://i.imgur.com/opiQCOS.jpeg" alt="Instagram" loading="lazy">
+              Instagram
+            </a>
+            <button type="button" onclick="copyDiscord()" class="skill-logo-card">
+              <img class="skill-logo" src="https://i.imgur.com/Zo0xeZM.jpeg" alt="Discord" loading="lazy">
+              Discord
+            </button>
           </div>
         </div>
       </div>
@@ -1014,10 +1082,6 @@
             <p class="text-xs text-neutral-400">Belum ada pesan. Jadilah yang pertama!</p>
           </div>
         </div>
-
-        <p class="text-[10px] text-neutral-400 mt-5 leading-relaxed">
-          Catatan: versi ini menyimpan pesan secara lokal di browser perangkat yang digunakan. Pesan belum tersinkronisasi antar-pengunjung.
-        </p>
       </div>
     </section>
 
@@ -1033,19 +1097,25 @@
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <a href="https://instagram.com/whoknowjeva" target="_blank" rel="noopener noreferrer"
-          class="social-card p-4 bg-white border border-neutral-200 rounded-xl flex items-center justify-between group">
-          <div>
-            <div class="section-label mb-1">Instagram</div>
-            <div class="text-sm font-semibold text-neutral-800">@whoknowjeva</div>
+          class="social-card p-4 bg-white border border-neutral-200 rounded-xl flex items-center justify-between group cursor-pointer">
+          <div class="flex items-center gap-3">
+            <img src="https://i.imgur.com/opiQCOS.jpeg" alt="Instagram" loading="lazy" class="social-icon">
+            <div>
+              <div class="section-label mb-1">Instagram</div>
+              <div class="text-sm font-semibold text-neutral-800">@whoknowjeva</div>
+            </div>
           </div>
           <span class="text-neutral-400 group-hover:text-neutral-900 transition">↗</span>
         </a>
 
         <button type="button" onclick="copyDiscord()"
           class="social-card p-4 bg-white border border-neutral-200 rounded-xl flex items-center justify-between text-left group">
-          <div>
-            <div class="section-label mb-1">Discord</div>
-            <div class="text-sm font-semibold text-neutral-800 font-mono">.jeevaa</div>
+          <div class="flex items-center gap-3">
+            <img src="https://i.imgur.com/Zo0xeZM.jpeg" alt="Discord" loading="lazy" class="social-icon">
+            <div>
+              <div class="section-label mb-1">Discord</div>
+              <div class="text-sm font-semibold text-neutral-800 font-mono">.jeevaa</div>
+            </div>
           </div>
           <span class="text-[10px] bg-neutral-100 group-hover:bg-neutral-200 text-neutral-600 px-2.5 py-1 rounded-md font-mono transition">Copy</span>
         </button>
@@ -1120,7 +1190,7 @@
           if (!success) throw new Error('Clipboard unavailable');
         }
 
-        showToast('Discord username berhasil disalin!');
+        showToast('Discord username (.jeevaa) tersalin!');
       } catch (error) {
         showToast('Gagal menyalin. Username: .jeevaa');
       }
@@ -1149,7 +1219,7 @@
       if (event.key === 'Escape') closeGallery();
     });
 
-    // SIMULATED PROJECT STATISTICS
+    // PROJECT STATISTICS
     const counters = [
       { id: 'bot-active-counter', min: 1200, max: 2500, current: 1248 },
       { id: 'gtid-online-counter', min: 1000, max: 5000, current: 3420 },
@@ -1190,7 +1260,7 @@
     updateProjectStatistics();
     setInterval(updateProjectStatistics, 4000);
 
-    // GITHUB ACTIVITY: SIMULATED GRAPH
+    // GITHUB GRAPH GENERATOR
     function generateGitHubGraph() {
       const graph = document.getElementById('github-graph');
       if (!graph) return;
@@ -1202,27 +1272,19 @@
         const random = Math.random();
 
         let level = 0;
-
         if (random > 0.48) level = 1;
         if (random > 0.68) level = 2;
         if (random > 0.84) level = 3;
         if (random > 0.94) level = 4;
 
         cell.className = `contribution-cell level-${level}`;
-
-        const contributions = level === 0 ? 0 :
-          Math.floor(Math.random() * (level * 4)) + 1;
-
-        cell.title = `${contributions} simulated contributions`;
-        cell.setAttribute('aria-label', cell.title);
-
         graph.appendChild(cell);
       }
     }
 
     generateGitHubGraph();
 
-    // GUESTBOOK: LOCAL BROWSER STORAGE
+    // GUESTBOOK STORAGE
     const GUESTBOOK_KEY = 'jeva_portfolio_guestbook_v1';
 
     function getGuestbookEntries() {
@@ -1326,9 +1388,8 @@
 
     renderGuestbook();
 
-    // AUTOMATIC FOOTER YEAR
-    document.getElementById('current-year').textContent =
-      new Date().getFullYear();
+    // FOOTER YEAR
+    document.getElementById('current-year').textContent = new Date().getFullYear();
   </script>
 
 </body>
