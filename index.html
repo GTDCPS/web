@@ -56,7 +56,8 @@
 
     a, button { -webkit-tap-highlight-color: transparent; }
 
-    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+    a:focus-visible, button:focus-visible,
+    input:focus-visible, textarea:focus-visible {
       outline: 2px solid #737373;
       outline-offset: 4px;
     }
@@ -70,7 +71,8 @@
     }
 
     .project-card, .stat-card, .showcase-card, .social-card {
-      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, background .2s ease;
+      transition: transform .25s ease, box-shadow .25s ease,
+        border-color .25s ease, background .2s ease;
     }
 
     .project-card:hover, .stat-card:hover, .showcase-card:hover {
@@ -115,13 +117,8 @@
       100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
     }
 
-    .showcase-image {
-      transition: transform .45s ease;
-    }
-
-    .showcase-card:hover .showcase-image {
-      transform: scale(1.045);
-    }
+    .showcase-image { transition: transform .45s ease; }
+    .showcase-card:hover .showcase-image { transform: scale(1.045); }
 
     .timeline-line {
       position: absolute;
@@ -175,6 +172,73 @@
       border-top: 1px solid #f0f0f0;
     }
 
+    /* WORLD MUSIC */
+    .music-frame {
+      width: 100%;
+      height: 352px;
+      border: 0;
+      display: block;
+      border-radius: 12px;
+      background: #171717;
+    }
+
+    .music-card {
+      transition: border-color .25s ease, box-shadow .25s ease;
+    }
+
+    .music-card:hover {
+      border-color: #d4d4d4;
+      box-shadow: 0 12px 30px rgba(0,0,0,.04);
+    }
+
+    /* GITHUB DEMO */
+    .github-grid {
+      display: grid;
+      grid-template-columns: repeat(53, minmax(0, 1fr));
+      grid-template-rows: repeat(7, 11px);
+      gap: 4px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .contribution-cell {
+      width: 100%;
+      height: 11px;
+      border-radius: 2px;
+      background: #ebedf0;
+    }
+
+    .contribution-cell.level-1 { background: #d9eadb; }
+    .contribution-cell.level-2 { background: #a8d5ad; }
+    .contribution-cell.level-3 { background: #65ad70; }
+    .contribution-cell.level-4 { background: #267d3b; }
+
+    .github-stat {
+      background: #faf9f6;
+      border: 1px solid #eeeeeb;
+      border-radius: 12px;
+      padding: 15px;
+    }
+
+    .github-language {
+      height: 6px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #eeeeee;
+    }
+
+    .github-language span {
+      display: block;
+      height: 100%;
+      border-radius: 10px;
+    }
+
+    @media (max-width: 480px) {
+      .github-grid { gap: 2px; grid-template-rows: repeat(7, 8px); }
+      .contribution-cell { height: 8px; border-radius: 1px; }
+      .music-frame { height: 352px; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         scroll-behavior: auto !important;
@@ -198,8 +262,8 @@
     onclick="closeGallery()">
     <button type="button" onclick="closeGallery()" aria-label="Close image"
       class="absolute top-5 right-6 text-white text-3xl font-light hover:opacity-70">×</button>
-    <img id="gallery-modal-image" src="" alt="Project screenshot" class="rounded-lg shadow-2xl"
-      onclick="event.stopPropagation()">
+    <img id="gallery-modal-image" src="" alt="Project screenshot"
+      class="rounded-lg shadow-2xl" onclick="event.stopPropagation()">
   </div>
 
   <!-- NAVBAR -->
@@ -210,9 +274,11 @@
       </a>
 
       <nav aria-label="Main navigation"
-        class="flex items-center gap-3 sm:gap-6 text-[10px] sm:text-xs font-medium text-neutral-500 overflow-x-auto">
+        class="flex items-center gap-3 sm:gap-5 text-[10px] sm:text-xs font-medium text-neutral-500 overflow-x-auto">
         <a href="#about" class="hover:text-neutral-900 transition">About</a>
         <a href="#building" class="hover:text-neutral-900 transition">Building</a>
+        <a href="#music" class="hover:text-neutral-900 transition">Music</a>
+        <a href="#github" class="hover:text-neutral-900 transition">GitHub</a>
         <a href="#projects" class="hover:text-neutral-900 transition">Projects</a>
         <a href="#skills" class="hover:text-neutral-900 transition">Skills</a>
         <a href="#contact" class="hover:text-neutral-900 transition">Contact</a>
@@ -257,7 +323,6 @@
             </p>
           </div>
 
-          <!-- PERSONAL DETAILS: INLINE -->
           <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mt-7 text-xs text-neutral-500">
             <span class="font-semibold text-neutral-800">Independent Developer</span>
             <span class="text-neutral-300">/</span>
@@ -353,6 +418,181 @@
       </div>
     </section>
 
+    <!-- WORLD MUSIC -->
+    <section id="music" class="mb-16 sm:mb-20">
+      <div class="flex items-end justify-between mb-7">
+        <div>
+          <span class="section-label">A soundtrack for the moment</span>
+          <h2 class="font-serif-title text-3xl sm:text-4xl text-neutral-900 mt-2">World Music</h2>
+          <p class="text-xs text-neutral-500 mt-3">A little music while exploring my corner of the internet.</p>
+        </div>
+        <span class="text-[10px] text-neutral-400 font-mono">NOW PLAYING</span>
+      </div>
+
+      <div class="music-card bg-white border border-neutral-200 rounded-2xl p-4 sm:p-6">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-11 h-11 rounded-xl bg-neutral-900 flex items-center justify-center text-white text-xl">
+            ♪
+          </div>
+          <div class="flex-1 min-w-0">
+            <h3 class="text-sm font-semibold text-neutral-900">Today's Top Hits</h3>
+            <p class="text-[10px] text-neutral-400 mt-1">Spotify Global Playlist · Updated by Spotify</p>
+          </div>
+          <span class="text-[9px] font-semibold px-2.5 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100">
+            PLAYABLE
+          </span>
+        </div>
+
+        <iframe
+          class="music-frame"
+          src="https://open.spotify.com/embed/playlist/37i9dQZF1DXcBWIGoYBM5M?utm_source=generator&theme=0"
+          title="Today's Top Hits Spotify Playlist"
+          loading="lazy"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mt-4">
+          <p class="text-[10px] text-neutral-400 leading-relaxed">
+            Putar lagu langsung melalui Spotify. Akun gratis mungkin memiliki batasan pemutaran tertentu.
+          </p>
+          <a href="https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M"
+            target="_blank" rel="noopener noreferrer"
+            class="text-xs font-semibold text-neutral-700 hover:text-neutral-950 whitespace-nowrap">
+            Open Spotify ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- GITHUB ACTIVITY DEMO -->
+    <section id="github" class="mb-16 sm:mb-20">
+      <div class="flex items-end justify-between mb-7">
+        <div>
+          <span class="section-label">Code, commit, repeat</span>
+          <h2 class="font-serif-title text-3xl sm:text-4xl text-neutral-900 mt-2">GitHub Activity</h2>
+          <p class="text-xs text-neutral-500 mt-3">A visual snapshot of my coding journey.</p>
+        </div>
+        <span class="text-[10px] text-neutral-400 font-mono">2026</span>
+      </div>
+
+      <div class="bg-white border border-neutral-200 rounded-2xl p-5 sm:p-7">
+        <div class="flex items-center justify-between gap-3 mb-6">
+          <div class="flex items-center gap-2">
+            <svg viewBox="0 0 24 24" class="w-5 h-5 fill-neutral-800" aria-hidden="true">
+              <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.23-1.63-1.23-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.7 1.15 1.7 1.15.99 1.69 2.59 1.2 3.22.92.1-.72.39-1.2.7-1.48-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.67.11 2.95.72.78 1.15 1.77 1.15 2.99 0 4.3-2.61 5.25-5.1 5.52.4.35.75 1.02.75 2.06v3.07c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9z"/>
+            </svg>
+            <span class="text-sm font-semibold text-neutral-900">jeva's activity</span>
+          </div>
+          <span class="text-[9px] font-semibold tracking-wider px-2.5 py-1.5 rounded-full bg-amber-50 text-amber-700 border border-amber-100">
+            DATA
+          </span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 mb-7">
+          <div class="github-stat">
+            <p id="github-repos" class="font-serif-title text-3xl text-neutral-900 tabular-nums">24</p>
+            <p class="text-[10px] text-neutral-500 mt-1">Repositories</p>
+          </div>
+          <div class="github-stat">
+            <p id="github-contributions" class="font-serif-title text-3xl text-neutral-900 tabular-nums">836</p>
+            <p class="text-[10px] text-neutral-500 mt-1">Contributions</p>
+          </div>
+          <div class="github-stat">
+            <p id="github-streak" class="font-serif-title text-3xl text-neutral-900 tabular-nums">12</p>
+            <p class="text-[10px] text-neutral-500 mt-1">Day streak</p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 mb-3">
+          <p class="text-xs font-semibold text-neutral-800">Contribution activity</p>
+          <span class="text-[10px] text-neutral-400">Last 12 months</span>
+        </div>
+
+        <div class="overflow-hidden">
+          <div id="github-graph" class="github-grid" aria-label="Simulated GitHub contribution graph"></div>
+        </div>
+
+        <div class="flex items-center justify-between mt-3">
+          <span class="text-[9px] text-neutral-400">Less</span>
+          <div class="flex items-center gap-1">
+            <span class="contribution-cell"></span>
+            <span class="contribution-cell level-1"></span>
+            <span class="contribution-cell level-2"></span>
+            <span class="contribution-cell level-3"></span>
+            <span class="contribution-cell level-4"></span>
+          </div>
+          <span class="text-[9px] text-neutral-400">More</span>
+        </div>
+
+        <div class="border-t border-neutral-100 my-6"></div>
+
+        <div class="mb-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-xs font-semibold text-neutral-800">Top languages</h3>
+            <span class="text-[9px] text-neutral-400">DATA</span>
+          </div>
+
+          <div class="github-language flex mb-4">
+            <span style="width:38%;background:#e5c64b"></span>
+            <span style="width:26%;background:#6b9ed6"></span>
+            <span style="width:18%;background:#8b6bb1"></span>
+            <span style="width:12%;background:#e58b55"></span>
+            <span style="width:6%;background:#8b8b8b"></span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+            <div class="flex items-center gap-2 text-[10px] text-neutral-600">
+              <span class="w-2 h-2 rounded-full bg-[#e5c64b]"></span> JavaScript <b>38%</b>
+            </div>
+            <div class="flex items-center gap-2 text-[10px] text-neutral-600">
+              <span class="w-2 h-2 rounded-full bg-[#6b9ed6]"></span> HTML <b>26%</b>
+            </div>
+            <div class="flex items-center gap-2 text-[10px] text-neutral-600">
+              <span class="w-2 h-2 rounded-full bg-[#8b6bb1]"></span> Lua <b>18%</b>
+            </div>
+            <div class="flex items-center gap-2 text-[10px] text-neutral-600">
+              <span class="w-2 h-2 rounded-full bg-[#e58b55]"></span> CSS <b>12%</b>
+            </div>
+            <div class="flex items-center gap-2 text-[10px] text-neutral-600">
+              <span class="w-2 h-2 rounded-full bg-[#8b8b8b]"></span> Other <b>6%</b>
+            </div>
+          </div>
+        </div>
+
+        <div class="border-t border-neutral-100 pt-5">
+          <h3 class="text-xs font-semibold text-neutral-800 mb-3">Recent activity</h3>
+          <div class="space-y-3">
+            <div class="flex items-start gap-3">
+              <span class="w-2 h-2 rounded-full bg-neutral-400 mt-1.5"></span>
+              <div>
+                <p class="text-xs text-neutral-700">Updated <strong>Jeva Bot</strong></p>
+                <p class="text-[10px] text-neutral-400 mt-1">JavaScript · Recently</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="w-2 h-2 rounded-full bg-neutral-400 mt-1.5"></span>
+              <div>
+                <p class="text-xs text-neutral-700">Worked on <strong>GTID / GrowSoft</strong></p>
+                <p class="text-[10px] text-neutral-400 mt-1">Lua · Recently</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="w-2 h-2 rounded-full bg-neutral-400 mt-1.5"></span>
+              <div>
+                <p class="text-xs text-neutral-700">Improved <strong>Personal Website</strong></p>
+                <p class="text-[10px] text-neutral-400 mt-1">HTML & CSS · Recently</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="text-[10px] text-neutral-400 mt-6 leading-relaxed">
+          Informasi statistik GitHub
+        </p>
+      </div>
+    </section>
+
     <!-- PROJECTS -->
     <section id="projects" class="mb-16 sm:mb-20">
       <div class="flex items-end justify-between mb-7">
@@ -364,8 +604,6 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-
-        <!-- PROJECT 01 -->
         <article class="project-card bg-white border border-neutral-200 rounded-2xl p-6 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-3 mb-5">
@@ -385,7 +623,6 @@
           </div>
         </article>
 
-        <!-- PROJECT 02 -->
         <article class="project-card bg-white border border-neutral-200 rounded-2xl p-6 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-3 mb-5">
@@ -407,7 +644,6 @@
           </div>
         </article>
 
-        <!-- PROJECT 03 -->
         <article class="project-card bg-white border border-neutral-200 rounded-2xl p-6 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-3 mb-5">
@@ -429,7 +665,6 @@
           </div>
         </article>
 
-        <!-- PROJECT 04 -->
         <article class="project-card bg-white border border-neutral-200 rounded-2xl p-6 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-3 mb-5">
@@ -464,7 +699,6 @@
         <span class="text-[10px] text-neutral-400 font-mono">05 SHOTS</span>
       </div>
 
-      <!-- ROBLOX -->
       <div class="mb-8">
         <div class="flex items-center justify-between mb-4">
           <div>
@@ -507,7 +741,6 @@
         </div>
       </div>
 
-      <!-- LUA GTID -->
       <div>
         <div class="flex items-center justify-between mb-4">
           <div>
@@ -566,7 +799,7 @@
       </div>
     </section>
 
-    <!-- PROJECT STATISTICS: SIMULATED COUNTERS PRESERVED -->
+    <!-- PROJECT STATISTICS -->
     <section id="statistics" class="mb-16 sm:mb-20">
       <div class="flex items-end justify-between mb-7">
         <div>
@@ -917,26 +1150,10 @@
     });
 
     // SIMULATED PROJECT STATISTICS
-    // Angka dibuat acak untuk tampilan visual, bukan data real-time.
     const counters = [
-      {
-        id: 'bot-active-counter',
-        min: 1200,
-        max: 2500,
-        current: 1248
-      },
-      {
-        id: 'gtid-online-counter',
-        min: 1000,
-        max: 5000,
-        current: 3420
-      },
-      {
-        id: 'roblox-online-counter',
-        min: 1,
-        max: 1000,
-        current: 412
-      }
+      { id: 'bot-active-counter', min: 1200, max: 2500, current: 1248 },
+      { id: 'gtid-online-counter', min: 1000, max: 5000, current: 3420 },
+      { id: 'roblox-online-counter', min: 1, max: 1000, current: 412 }
     ];
 
     function animateCounter(element, start, end) {
@@ -950,9 +1167,7 @@
 
         element.textContent = value.toLocaleString('en-US');
 
-        if (progress < 1) {
-          requestAnimationFrame(update);
-        }
+        if (progress < 1) requestAnimationFrame(update);
       }
 
       requestAnimationFrame(update);
@@ -972,9 +1187,40 @@
       });
     }
 
-    // Initial statistics and refresh every 4 seconds
     updateProjectStatistics();
     setInterval(updateProjectStatistics, 4000);
+
+    // GITHUB ACTIVITY: SIMULATED GRAPH
+    function generateGitHubGraph() {
+      const graph = document.getElementById('github-graph');
+      if (!graph) return;
+
+      graph.innerHTML = '';
+
+      for (let i = 0; i < 371; i++) {
+        const cell = document.createElement('div');
+        const random = Math.random();
+
+        let level = 0;
+
+        if (random > 0.48) level = 1;
+        if (random > 0.68) level = 2;
+        if (random > 0.84) level = 3;
+        if (random > 0.94) level = 4;
+
+        cell.className = `contribution-cell level-${level}`;
+
+        const contributions = level === 0 ? 0 :
+          Math.floor(Math.random() * (level * 4)) + 1;
+
+        cell.title = `${contributions} simulated contributions`;
+        cell.setAttribute('aria-label', cell.title);
+
+        graph.appendChild(cell);
+      }
+    }
+
+    generateGitHubGraph();
 
     // GUESTBOOK: LOCAL BROWSER STORAGE
     const GUESTBOOK_KEY = 'jeva_portfolio_guestbook_v1';
@@ -994,7 +1240,6 @@
       const entries = getGuestbookEntries();
 
       list.innerHTML = '';
-
       count.textContent = `${entries.length} MESSAGES`;
 
       if (entries.length === 0) {
